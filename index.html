@@ -26,10 +26,10 @@
             <div class="nav-menu" id="navMenu">
                 <ul class="nav-links">
                     <li><a href="#" class="active">Home</a></li>
-                    <li><a href="#">Explore</a></li>
+                    <li><a href="explore.html">Explore</a></li>
                     <li><a href="#">Categories</a></li>
                     <li><a href="#">Troubleshoot</a></li>
-                    <li><a href="#">About</a></li>
+                    <li><a href="about.html">About</a></li>
                 </ul>
                 <div class="nav-actions">
                     <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
@@ -87,140 +87,8 @@
             </div>
         </section>
 
-        <!-- Search Result Section — hidden until a search is performed -->
-        <section id="searchResultSection" class="search-result-section section hidden"></section>
 
-        <!-- Explore Popular Devices -->
-        <section class="popular-devices section">
-            <div class="container">
-                <h2 class="section-title">Explore Popular Devices</h2>
-                
-                <div class="device-grid">
-                    <!-- Device Card 1 -->
-                    <div class="device-card">
-                        <div class="device-image placeholder">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="20" x2="22" y2="20"></line></svg>
-                        </div>
-                        <div class="device-info">
-                            <h3 class="device-name">Laptop</h3>
-                            <p class="device-desc">Portable computer for work and play</p>
-                            <button class="explore-btn">Explore Device <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
-                        </div>
-                    </div>
-                    
-                    <!-- Device Card 2 -->
-                    <div class="device-card">
-                        <div class="device-image placeholder">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-                        </div>
-                        <div class="device-info">
-                            <h3 class="device-name">Smartphone</h3>
-                            <p class="device-desc">Pocket-sized communication powerhouse</p>
-                            <button class="explore-btn">Explore Device <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
-                        </div>
-                    </div>
 
-                    <!-- Device Card 3 -->
-                    <div class="device-card">
-                        <div class="device-image placeholder">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-                        </div>
-                        <div class="device-info">
-                            <h3 class="device-name">Gaming PC</h3>
-                            <p class="device-desc">High-performance desktop computer</p>
-                            <button class="explore-btn">Explore Device <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
-                        </div>
-                    </div>
-
-                    <!-- Device Card 4 -->
-                    <div class="device-card">
-                        <div class="device-image placeholder">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-                        </div>
-                        <div class="device-info">
-                            <h3 class="device-name">Camera</h3>
-                            <p class="device-desc">Digital photography and video recording</p>
-                            <button class="explore-btn">Explore Device <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
-                        </div>
-                    </div>
-
-                    <!-- Device Card 5 -->
-                    <div class="device-card">
-                        <div class="device-image placeholder">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="4" ry="4"></rect><line x1="12" y1="6" x2="12.01" y2="6"></line><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-                        </div>
-                        <div class="device-info">
-                            <h3 class="device-name">Smartwatch</h3>
-                            <p class="device-desc">Wearable fitness and notification hub</p>
-                            <button class="explore-btn">Explore Device <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
-                        </div>
-                    </div>
-
-                    <!-- Device Card 6 -->
-                    <div class="device-card">
-                        <div class="device-image placeholder">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M2 12h20"></path><path d="M12 2a4 4 0 0 1 4 4"></path><path d="M12 2a4 4 0 0 0-4 4"></path><path d="M12 22a4 4 0 0 1-4-4"></path><path d="M12 22a4 4 0 0 0 4-4"></path><path d="M2 12a4 4 0 0 1 4-4"></path><path d="M2 12a4 4 0 0 0 4 4"></path><path d="M22 12a4 4 0 0 1-4 4"></path><path d="M22 12a4 4 0 0 0-4-4"></path></svg>
-                        </div>
-                        <div class="device-info">
-                            <h3 class="device-name">Drone</h3>
-                            <p class="device-desc">Unmanned aerial vehicle with camera</p>
-                            <button class="explore-btn">Explore Device <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- How TechLens Works Section -->
-        <section class="how-it-works section bg-alt">
-            <div class="container">
-                <h2 class="section-title text-center">How TechLens Works</h2>
-                
-                <div class="steps-container">
-                    <div class="step-item">
-                        <div class="step-icon">
-                            <span class="step-number">1</span>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                        </div>
-                        <h3 class="step-title">Search a Device</h3>
-                        <p class="step-desc">Find the gadget you want to learn about using our extensive device library.</p>
-                    </div>
-                    
-                    <div class="step-connector"></div>
-                    
-                    <div class="step-item">
-                        <div class="step-icon">
-                            <span class="step-number">2</span>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-                        </div>
-                        <h3 class="step-title">Explore Its Components</h3>
-                        <p class="step-desc">Peel back the layers to see the internal hardware that powers your device.</p>
-                    </div>
-                    
-                    <div class="step-connector"></div>
-
-                    <div class="step-item">
-                        <div class="step-icon">
-                            <span class="step-number">3</span>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                        </div>
-                        <h3 class="step-title">Understand How It Works</h3>
-                        <p class="step-desc">Learn what each part does and how everything connects together.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA / About Section -->
-        <section class="cta-section section">
-            <div class="container text-center">
-                <div class="cta-card">
-                    <h2>Ready to look inside?</h2>
-                    <p>TechLens is built for students, professionals, and curious minds. Demystify modern electronics and understand the hardware that runs our digital world.</p>
-                    <button class="btn btn-primary">Start Exploring</button>
-                </div>
-            </div>
-        </section>
     </main>
 
     <!-- Footer -->
@@ -235,7 +103,7 @@
                     <h4>Quick Links</h4>
                     <ul class="footer-links">
                         <li><a href="#">Home</a></li>
-                        <li><a href="#">Explore</a></li>
+                        <li><a href="explore.html">Explore</a></li>
                         <li><a href="#">Categories</a></li>
                         <li><a href="#">Troubleshoot</a></li>
                     </ul>

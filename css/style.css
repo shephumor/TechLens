@@ -2170,5 +2170,64 @@ h1, h2, h3, h4 {
   }
 }
 
+/* --- No-Result Banner (homepage, dynamically injected) --- */
+.no-result-banner {
+  padding: 2rem 0 1rem;
+}
 
+.no-result-banner.hidden {
+  display: none;
+}
 
+.no-result-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 2.5rem;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+  backdrop-filter: blur(10px);
+}
+
+.no-result-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+}
+
+.no-result-card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.no-result-card p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.no-result-hint {
+  font-size: 0.875rem;
+  color: var(--accent-color) !important;
+  margin-top: 0.5rem;
+}
+
+/* =========================================================
+   FOOTER SCROLL REVEAL — index.html only
+   The footer starts invisible and slides up into view
+   when the user scrolls to it (triggered via IntersectionObserver in script.js).
+   ========================================================= */
+.footer {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.footer.footer-visible {
+  opacity: 1;
+  transform: translateY(0);
+}

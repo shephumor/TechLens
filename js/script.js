@@ -29,11 +29,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // These containers are injected into the page by JS (see index.html additions)
     const dropdownEl        = document.getElementById('searchDropdown');
-    const searchResultSec   = document.getElementById('searchResultSection');
     const recentSearchesSec = document.getElementById('recentSearchesSection');
     const recentList        = document.getElementById('recentSearchesList');
     const clearHistoryBtn   = document.getElementById('clearHistoryBtn');
     const currentYearSpan   = document.getElementById('currentYear');
+
+    // No-result banner: created once and inserted after the hero section
+    let noResultBanner = document.getElementById('noResultBanner');
 
     // =========================================================
     // 2. FOOTER YEAR
@@ -240,79 +242,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================================
-    // 9. RENDER SEARCH RESULT CARD
+    // 9. RENDER SEARCH RESULT / NAVIGATE
     // =========================================================
 
     /**
-     * renderSearchResult(device)
-     * Builds and displays the result card for a found device.
-     * Shows up to 4 component names as a preview, plus the total count.
-     *
-     * @param {object} device - A device object from the DEVICES array.
-     */
-    function renderSearchResult(device) {
-        // Show only the first 4 components as a preview.
-        // Components are now objects: { id, name, shortDescription, iconKey }
-        const previewComponents = device.components.slice(0, 4);
-        const remainingCount = device.components.length - 4;
-
-        // Read the .name property from each component object
-        const componentBadges = previewComponents
-            .map(c => `<span class="component-badge">${c.name}</span>`)
-            .join('');
-
-        const moreText = remainingCount > 0
-            ? `<span class="component-more">+${remainingCount} more</span>`
-            : '';
-
-        searchResultSec.innerHTML = `
-            <div class="container">
-                <h2 class="section-title">Search Result</h2>
-                <div class="result-card">
-                    <div class="result-icon">
-                        ${getDeviceIcon(device.iconKey, 72)}
-                    </div>
-                    <div class="result-info">
-                        <div class="result-header">
-                            <h3 class="result-name">${device.name}</h3>
-                            <span class="result-category">${device.category}</span>
-                        </div>
-                        <p class="result-description">${device.shortDescription}</p>
-                        <p class="result-component-count">
-                            <strong>${device.components.length}</strong> major internal components
-                        </p>
-                        <div class="result-components-preview">
-                            ${componentBadges}
-                            ${moreText}
-                        </div>
-                        <a href="device.html?id=${device.id}" class="btn btn-primary" id="exploreDeviceBtn">
-                            Explore Device
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:8px"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        `;
-
-        searchResultSec.classList.remove('hidden');
-
-        // Smooth scroll to the result section
-        searchResultSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    /**
      * renderNoResult(query)
-     * Displays a polished "not found" message inside the page.
-     * Does NOT use browser alert().
+     * Displays an inline "not found" banner below the hero.
+     * Shown when the search query doesn't match any device.
      *
      * @param {string} query - The search term the user entered.
      */
     function renderNoResult(query) {
         const allNames = DEVICES.map(d => d.name).join(', ');
 
-        searchResultSec.innerHTML = `
+        // Create the banner once; reuse on subsequent failed searches
+        if (!noResultBanner) {
+            noResultBanner = document.createElement('div');
+            noResultBanner.id = 'noResultBanner';
+            noResultBanner.className = 'no-result-banner';
+            // Insert right after the recent-searches section (or hero)
+            const hero = document.querySelector('.hero');
+            hero.insertAdjacentElement('afterend', noResultBanner);
+        }
+
+        noResultBanner.innerHTML = `
             <div class="container">
-                <h2 class="section-title">Search Result</h2>
                 <div class="no-result-card">
                     <div class="no-result-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="12"></line><line x1="11" y1="16" x2="11.01" y2="16"></line></svg>
@@ -324,8 +278,13 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `;
 
-        searchResultSec.classList.remove('hidden');
-        searchResultSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        noResultBanner.classList.remove('hidden');
+        noResultBanner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /** Hide no-result banner if it exists */
+    function hideNoResultBanner() {
+        if (noResultBanner) noResultBanner.classList.add('hidden');
     }
 
     // =========================================================
@@ -349,9 +308,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const device = searchDevice(trimmed);
 
         if (device) {
-            renderSearchResult(device);
+            // Save to recent history then navigate directly to the device page
             saveRecentSearch(device.name);
-            renderRecentSearches();
+            hideNoResultBanner();
+            window.location.href = `device.html?id=${device.id}`;
         } else {
             renderNoResult(trimmed);
         }
@@ -504,5 +464,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Wire the homepage device cards so Explore Device navigates correctly
     wireHomeDeviceCards();
+
+    // =========================================================
+    // 15. FOOTER SCROLL REVEAL
+    // =========================================================
+
+    /**
+     * Uses IntersectionObserver to add the 'footer-visible' class to the
+     * footer element once it enters the viewport, triggering the CSS
+     * slide-up + fade-in transition defined in style.css.
+     */
+    const footerEl = document.querySelector('.footer');
+    if (footerEl) {
+        const footerObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('footer-visible');
+                        // Unobserve after first reveal — no need to toggle repeatedly
+                        footerObserver.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                // Trigger when at least 10% of the footer is visible
+                threshold: 0.1
+            }
+        );
+        footerObserver.observe(footerEl);
+    }
 
 }); // end DOMContentLoaded
