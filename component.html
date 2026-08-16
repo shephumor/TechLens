@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+        Title set dynamically by component.js based on the selected component.
+        Default shown until JS runs.
+    -->
+    <title>Component Explorer — TechLens</title>
+    <meta name="description" content="Explore detailed information about electronic device components with TechLens.">
+
+    <!-- Same Google Font as the rest of TechLens -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Shared stylesheet — same file used by index.html and device.html -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- =========================================================
+         NAVBAR — identical structure to index.html and device.html
+         ========================================================= -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <span class="brand-text">Tech</span><span class="brand-accent">Lens</span>
+            </a>
+
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#explore" class="active">Explore</a></li>
+                    <li><a href="index.html#categories">Categories</a></li>
+                    <li><a href="index.html#troubleshoot">Troubleshoot</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         MAIN CONTENT — all sections are empty shells.
+         component.js fills them based on ?device=X&component=Y.
+         ========================================================= -->
+    <main id="componentPageContent">
+
+        <!-- Hero: breadcrumb, component name, icon, back button -->
+        <section id="componentHeader" class="comp-header-section">
+            <!-- Populated by renderComponentHeader() -->
+        </section>
+
+        <!-- Sticky section navigation tabs -->
+        <nav id="sectionNav" class="section-nav" aria-label="Component sections">
+            <!-- Populated by renderSectionNav() -->
+        </nav>
+
+        <!-- Overview: description, main function, Did You Know? -->
+        <section id="overviewSection" class="comp-content-section section">
+            <!-- Populated by renderOverview() -->
+        </section>
+
+        <!-- How It Works: explanation text + flow diagram -->
+        <section id="howItWorksSection" class="comp-content-section section bg-alt">
+            <!-- Populated by renderHowItWorks() -->
+        </section>
+
+        <!-- Specifications: spec cards grid -->
+        <section id="specsSection" class="comp-content-section section">
+            <!-- Populated by renderSpecifications() -->
+        </section>
+
+        <!-- Connections: relationship visual + clickable chips -->
+        <section id="connectionsSection" class="comp-content-section section bg-alt">
+            <!-- Populated by renderConnections() -->
+        </section>
+
+        <!-- Common Problems: problem cards + troubleshoot button -->
+        <section id="problemsSection" class="comp-content-section section">
+            <!-- Populated by renderProblems() -->
+        </section>
+
+        <!-- Related Components: 3 other components from same device -->
+        <section id="relatedSection" class="comp-content-section section bg-alt">
+            <!-- Populated by renderRelatedComponents() -->
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         FOOTER — shared across all TechLens pages
+         ========================================================= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3><span class="brand-text">Tech</span><span class="brand-accent">Lens</span></h3>
+                    <p>Built as an interactive technology exploration platform.</p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#explore">Explore</a></li>
+                        <li><a href="index.html#categories">Categories</a></li>
+                        <li><a href="index.html#troubleshoot">Troubleshoot</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> TechLens Project. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!--
+        Load order matters:
+        1. data.js  — defines the DEVICES array
+        2. component.js — reads DEVICES and builds the page
+    -->
+    <script src="js/data.js"></script>
+    <script src="js/component.js"></script>
+</body>
+</html>
