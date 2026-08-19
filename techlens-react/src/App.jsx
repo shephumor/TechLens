@@ -5,6 +5,7 @@ import DeviceList from "./components/DeviceList";
 import About from "./components/About";
 import Footer from "./components/Footer";
 import "./App.css";
+import devices from "./data";
 
 function App() {
   // State 1: Controls dark/light theme
@@ -30,10 +31,39 @@ function App() {
     setSearchTerm(term);
   }
 
-  // Called when the user SUBMITS the search — navigates to Explore page with results
+  // Called when the user SUBMITS a search from the Home page.
+  // 1. Try exact name match (e.g. "Laptop", "gaming pc")
+  // 2. If no exact match, try partial — if only ONE device matches, open it
+  // 3. If multiple or zero matches, go to Explore with the filtered list
   function handleSearchSubmit(term) {
-    setSearchTerm(term);
-    setCurrentPage("explore");
+    const trimmed = term.trim();
+    if (!trimmed) return;
+
+    // Step 1 — exact match (case-insensitive + trimmed)
+    let match = devices.find(
+      (device) => device.name.toLowerCase() === trimmed.toLowerCase()
+    );
+
+    // Step 2 — partial match (only if exactly one device matches)
+    if (!match) {
+      const partialMatches = devices.filter((device) =>
+        device.name.toLowerCase().includes(trimmed.toLowerCase())
+      );
+      if (partialMatches.length === 1) {
+        match = partialMatches[0];
+      }
+    }
+
+    if (match) {
+      // Found a clear match — open device detail directly
+      setSelectedDevice(match);
+      setCurrentPage("device");
+      setSearchTerm("");
+    } else {
+      // No clear match — go to Explore with filtered results
+      setSearchTerm(trimmed);
+      setCurrentPage("explore");
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
