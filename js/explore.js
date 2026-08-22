@@ -1,18 +1,10 @@
-/**
- * TechLens - Explore Page Script (explore.js)
- *
- * Handles:
- *   - Theme toggle (shared with index.html via localStorage)
- *   - Mobile nav toggle
- *   - "Explore Device" card buttons → navigate to device.html?id=<id>
- *   - Footer year
- */
+
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    // =========================================================
+    
     // 1. DOM REFERENCES
-    // =========================================================
+  
 
     const htmlElement     = document.documentElement;
     const themeToggleBtn  = document.getElementById('themeToggle');
@@ -20,17 +12,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const navMenu         = document.getElementById('navMenu');
     const currentYearSpan = document.getElementById('currentYear');
 
-    // =========================================================
+  
     // 2. FOOTER YEAR
-    // =========================================================
+    
 
     if (currentYearSpan) {
         currentYearSpan.textContent = new Date().getFullYear();
     }
 
-    // =========================================================
+ 
     // 3. THEME TOGGLE
-    // =========================================================
+    
 
     const savedTheme = localStorage.getItem('techlens_theme');
     if (savedTheme) {
@@ -44,23 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('techlens_theme', next);
     });
 
-    // =========================================================
-    // 4. MOBILE NAVIGATION
-    // =========================================================
-
-    mobileToggleBtn.addEventListener('click', () => {
-        mobileToggleBtn.classList.toggle('active');
-        navMenu.classList.toggle('active');
-        document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
-    });
-
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            mobileToggleBtn.classList.remove('active');
-            navMenu.classList.remove('active');
-            document.body.style.overflow = '';
-        });
-    });
+    
 
     // =========================================================
     // 5. DEVICE CARDS → navigate to device.html
