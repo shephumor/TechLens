@@ -3,14 +3,20 @@
 // All six devices (Laptop, Smartphone, Gaming PC, Camera, Smartwatch, Drone)
 // use this SAME component — the data comes in through props.
 
-import { DeviceIcon } from "../App";
-
 function DeviceCard({ device, onSelectDevice }) {
+  // Derive the image filename from the device id (e.g. "gaming-pc" → "device-gaming-pc.jpg")
+  const imgSrc = new URL(`../assets/device-${device.id}.jpg`, import.meta.url).href;
+
   return (
     <div className="device-card">
-      {/* Device visual — icon from the device's iconKey prop */}
+      {/* Device visual — premium 3D product render */}
       <div className="device-image">
-        <DeviceIcon iconKey={device.iconKey} size={48} />
+        <img
+          src={imgSrc}
+          alt={device.name}
+          className="device-img"
+          loading="lazy"
+        />
       </div>
 
       <div className="device-info">
