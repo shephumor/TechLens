@@ -1,16 +1,11 @@
-// Navbar.jsx
-// Receives darkMode, onToggleTheme, currentPage, and onNavigate as props from App.jsx.
-// Clicking a nav link calls onNavigate() to switch pages — no React Router needed.
-
 function Navbar({ darkMode, onToggleTheme, currentPage, onNavigate }) {
   return (
     <nav className="navbar">
       <div className="nav-container">
-        {/* TechLens Logo — clicking it always goes back to Home */}
+        {/* Back to home page */}
         <button
           className="nav-brand"
           onClick={() => onNavigate("home")}
-          style={{ background: "none", border: "none", cursor: "pointer" }}
         >
           <span className="brand-text">Tech</span>
           <span className="brand-accent">Lens</span>
@@ -63,14 +58,14 @@ function Navbar({ darkMode, onToggleTheme, currentPage, onNavigate }) {
             </li>
           </ul>
 
-          {/* Theme Toggle Button */}
+          {/* switches between dark and light mode*/}
           <button
             className="theme-toggle"
             onClick={onToggleTheme}
             aria-label="Toggle theme"
           >
             {darkMode ? (
-              // Sun icon — shown in dark mode
+              // Sun icon is shown when dark mode is active
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
@@ -93,7 +88,7 @@ function Navbar({ darkMode, onToggleTheme, currentPage, onNavigate }) {
                 <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
               </svg>
             ) : (
-              // Moon icon — shown in light mode
+              // moon icon is shown when light mode is active
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
