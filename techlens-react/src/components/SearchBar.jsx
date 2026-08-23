@@ -26,7 +26,7 @@ function SearchBar({ searchTerm, onSearch, onSearchSubmit }) {
     <div className="search-container">
       <div className="search-input-wrapper">
         <form className="search-form" onSubmit={handleSubmit}>
-          {/* Controlled input: value always reflects the searchTerm state */}
+         
           <input
             type="text"
             className="search-input"
