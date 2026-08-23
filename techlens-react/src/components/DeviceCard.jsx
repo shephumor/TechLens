@@ -1,15 +1,10 @@
-// DeviceCard.jsx
-// A reusable card component that displays information about one device.
-// All six devices (Laptop, Smartphone, Gaming PC, Camera, Smartwatch, Drone)
-// use this SAME component — the data comes in through props.
-
 function DeviceCard({ device, onSelectDevice }) {
-  // Derive the image filename from the device id (e.g. "gaming-pc" → "device-gaming-pc.jpg")
+  // Built the image path using device id
   const imgSrc = new URL(`../assets/device-${device.id}.jpg`, import.meta.url).href;
 
   return (
     <div className="device-card">
-      {/* Device visual — premium 3D product render */}
+      
       <div className="device-image">
         <img
           src={imgSrc}
@@ -20,21 +15,17 @@ function DeviceCard({ device, onSelectDevice }) {
       </div>
 
       <div className="device-info">
-        {/* Category badge */}
+       
         <p className="device-category">{device.category}</p>
 
-        {/* Device name — comes from props */}
         <h3 className="device-name">{device.name}</h3>
 
-        {/* Short description — comes from props */}
+     
         <p className="device-desc">{device.shortDescription}</p>
 
-        {/* Component count */}
-        <p className="device-meta">
-          {device.components.length} components inside
-        </p>
+        
 
-        {/* Explore button — calls onSelectDevice with this device */}
+        {/* Opens the seclected device */}
         <button className="explore-btn" onClick={() => onSelectDevice(device)}>
           Explore Device
           <svg
