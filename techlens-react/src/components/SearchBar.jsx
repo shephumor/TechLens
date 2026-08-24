@@ -3,11 +3,16 @@ function SearchBar({ searchTerm, onSearch, onSearchSubmit }) {
   const suggestions = ["Laptop", "Smartphone", "Gaming PC", "Camera", "Smartwatch", "Drone"];
 
 
+function SearchBar({ searchTerm, onSearch, onSearchSubmit }) {
+  const suggestions = ["Laptop", "Smartphone", "Gaming PC", "Camera", "Smartwatch", "Drone"];
+
+  // updates the search text as soon as the user types
   function handleChange(event) {
     onSearch(event.target.value);
   }
 
 
+  // Searches when enter is pressed or search button is clicked
   function handleSubmit(event) {
     event.preventDefault();
     if (onSearchSubmit) {
@@ -16,6 +21,7 @@ function SearchBar({ searchTerm, onSearch, onSearchSubmit }) {
   }
 
 
+  
   function handleSuggestionClick(suggestion) {
     onSearch(suggestion);
     if (onSearchSubmit) {
@@ -28,6 +34,7 @@ function SearchBar({ searchTerm, onSearch, onSearchSubmit }) {
       <div className="search-input-wrapper">
         <form className="search-form" onSubmit={handleSubmit}>
 
+         
           <input
             type="text"
             className="search-input"
@@ -56,6 +63,7 @@ function SearchBar({ searchTerm, onSearch, onSearchSubmit }) {
       </div>
 
 
+      {/* suggestion buttons */}
       <div className="search-suggestions">
         <span className="suggestion-label">Popular:</span>
         {suggestions.map((suggestion) => (

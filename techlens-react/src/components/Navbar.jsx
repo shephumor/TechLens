@@ -5,10 +5,10 @@ function Navbar({ darkMode, onToggleTheme, currentPage, onNavigate }) {
     <nav className="navbar">
       <div className="nav-container">
         {}
+        {/* Back to home page */}
         <button
           className="nav-brand"
           onClick={() => onNavigate("home")}
-          style={{ background: "none", border: "none", cursor: "pointer" }}
         >
           <span className="brand-text">Tech</span>
           <span className="brand-accent">Lens</span>
@@ -62,6 +62,7 @@ function Navbar({ darkMode, onToggleTheme, currentPage, onNavigate }) {
           </ul>
 
           {}
+          {/* switches between dark and light mode*/}
           <button
             className="theme-toggle"
             onClick={onToggleTheme}
@@ -69,6 +70,7 @@ function Navbar({ darkMode, onToggleTheme, currentPage, onNavigate }) {
           >
             {darkMode ? (
 
+              // Sun icon is shown when dark mode is active
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
@@ -92,6 +94,7 @@ function Navbar({ darkMode, onToggleTheme, currentPage, onNavigate }) {
               </svg>
             ) : (
 
+              // moon icon is shown when light mode is active
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
