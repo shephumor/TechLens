@@ -1,17 +1,14 @@
-// ComponentCard.jsx
-// A reusable card that displays ONE internal component of a device.
-// The same ComponentCard is used for CPU, RAM, Battery, Display, Camera, GPS, etc.
-// All information comes in through props — making this component truly reusable.
+
 
 function ComponentCard({ name, shortDescription, iconKey }) {
   return (
     <div className="component-card">
-      {/* Icon area — shows a small icon representing the component type */}
+      {}
       <div className="component-icon">
         <ComponentIcon iconKey={iconKey} />
       </div>
 
-      {/* Text info — both come from props */}
+      {}
       <div className="component-info">
         <h4 className="component-name">{name}</h4>
         <p className="component-desc">{shortDescription}</p>
@@ -20,9 +17,6 @@ function ComponentCard({ name, shortDescription, iconKey }) {
   );
 }
 
-// ─── ComponentIcon ─────────────────────────────────────────────────────────────
-// Helper function that returns the right SVG icon based on iconKey.
-// This keeps ComponentCard clean and avoids repeating icon logic.
 function ComponentIcon({ iconKey }) {
   if (iconKey === "chip") {
     return (
@@ -143,7 +137,6 @@ function ComponentIcon({ iconKey }) {
     );
   }
 
-  // Default fallback icon
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="10" />

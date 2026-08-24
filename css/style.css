@@ -1,60 +1,54 @@
-/* 
-  TechLens - Main Stylesheet
-  Clean, modular CSS structure allowing for easy migration to React/Component based styling later.
-*/
 
-/* --- 1. CSS Variables / Tokens --- */
+
 :root {
-  /* Default: Dark Theme (as requested for futuristic/professional tech look) */
+
   --bg-primary: #0b1121;
   --bg-secondary: #131c31;
   --bg-tertiary: #1e293b;
   --bg-card: rgba(19, 28, 49, 0.7);
-  
+
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
   --text-inverse: #0f172a;
-  
-  --accent-color: #0ea5e9; /* Cyan/Blue accent */
+
+  --accent-color: #0ea5e9; 
   --accent-hover: #0284c7;
   --accent-glow: rgba(14, 165, 233, 0.3);
-  
+
   --border-color: #1e293b;
   --border-radius-sm: 0.375rem;
   --border-radius-md: 0.75rem;
   --border-radius-lg: 1.25rem;
   --border-radius-full: 9999px;
-  
+
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
-  
+
   --transition-fast: 150ms ease;
   --transition-normal: 250ms ease;
-  
+
   --font-main: 'Inter', system-ui, -apple-system, sans-serif;
   --container-width: 1200px;
 }
 
-/* Light Theme Overrides */
 [data-theme="light"] {
   --bg-primary: #f8fafc;
   --bg-secondary: #ffffff;
   --bg-tertiary: #e2e8f0;
   --bg-card: #ffffff;
-  
+
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-inverse: #ffffff;
-  
+
   --border-color: #cbd5e1;
-  
+
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
 
-/* --- 2. Reset & Base Styles --- */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -93,7 +87,6 @@ img, svg {
   max-width: 100%;
 }
 
-/* --- 3. Layout & Utilities --- */
 .container {
   max-width: var(--container-width);
   margin: 0 auto;
@@ -116,7 +109,6 @@ img, svg {
   color: var(--accent-color);
 }
 
-/* --- 4. Typography --- */
 h1, h2, h3, h4 {
   font-weight: 700;
   line-height: 1.2;
@@ -128,9 +120,6 @@ h1, h2, h3, h4 {
   margin-bottom: 2.5rem;
 }
 
-/* --- 5. Components --- */
-
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -152,7 +141,6 @@ h1, h2, h3, h4 {
   transform: translateY(-2px);
 }
 
-/* Navbar */
 .navbar {
   position: fixed;
   top: 0;
@@ -232,7 +220,6 @@ h1, h2, h3, h4 {
   background-color: var(--border-color);
 }
 
-/* Theme Icon Logic */
 [data-theme="dark"] .sun-icon { display: block; }
 [data-theme="dark"] .moon-icon { display: none; }
 [data-theme="light"] .sun-icon { display: none; }
@@ -271,7 +258,6 @@ h1, h2, h3, h4 {
 .hamburger::before { top: -8px; }
 .hamburger::after { top: 8px; }
 
-/* Mobile Menu Active State */
 .mobile-toggle.active .hamburger { background-color: transparent; }
 .mobile-toggle.active .hamburger::before {
   top: 0;
@@ -282,7 +268,6 @@ h1, h2, h3, h4 {
   transform: rotate(-45deg);
 }
 
-/* Hero Section */
 .hero {
   padding: 10rem 1.5rem 6rem;
   display: flex;
@@ -313,7 +298,6 @@ h1, h2, h3, h4 {
   margin-right: auto;
 }
 
-/* Search Box */
 .search-container {
   width: 100%;
   max-width: 600px;
@@ -389,7 +373,6 @@ h1, h2, h3, h4 {
   border-color: var(--accent-color);
 }
 
-/* Device Grid */
 .device-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -465,7 +448,6 @@ h1, h2, h3, h4 {
   gap: 0.75rem;
 }
 
-/* How It Works Section */
 .steps-container {
   display: flex;
   flex-direction: column;
@@ -545,13 +527,12 @@ h1, h2, h3, h4 {
     flex: 0 0 60px;
     height: 2px;
     background-color: var(--border-color);
-    margin-top: 40px; /* Half of step-icon height */
+    margin-top: 40px; 
     position: relative;
     z-index: 1;
   }
 }
 
-/* CTA Section */
 .cta-card {
   background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
   padding: 4rem 2rem;
@@ -570,7 +551,6 @@ h1, h2, h3, h4 {
   margin: 0 auto 2rem;
 }
 
-/* Footer */
 .footer {
   background-color: var(--bg-secondary);
   border-top: 1px solid var(--border-color);
@@ -624,12 +604,11 @@ h1, h2, h3, h4 {
   font-size: 0.9rem;
 }
 
-/* Responsive Media Queries */
 @media (max-width: 768px) {
   .mobile-toggle {
     display: block;
   }
-  
+
   .nav-menu {
     position: fixed;
     top: 70px;
@@ -644,11 +623,11 @@ h1, h2, h3, h4 {
     border-top: 1px solid var(--border-color);
     overflow-y: auto;
   }
-  
+
   .nav-menu.active {
     left: 0;
   }
-  
+
   .nav-links {
     flex-direction: column;
     align-items: center;
@@ -656,40 +635,30 @@ h1, h2, h3, h4 {
     gap: 2rem;
     margin-bottom: 2rem;
   }
-  
+
   .nav-links a {
     font-size: 1.25rem;
   }
-  
+
   .search-suggestions {
     justify-content: flex-start;
   }
 }
 
-/* ==========================================================
-   NEW STYLES — Search functionality, results, recent searches
-   Added in Stage 2 of TechLens development.
-   Uses existing CSS variables, so dark/light themes work automatically.
-   ========================================================== */
-
-/* --- Utility: Hidden --- */
-/* Applied by JS to sections that should not be visible yet */
 .hidden {
   display: none !important;
 }
 
-/* --- Search Input Wrapper (positions the dropdown relative to the bar) --- */
 .search-input-wrapper {
   position: relative;
   width: 100%;
 }
 
-/* --- Live Search Dropdown --- */
 .search-dropdown {
-  /* Hidden by default; JS adds .active to show it */
+
   display: none;
   position: absolute;
-  top: calc(100% + 8px); /* sits just below the search bar */
+  top: calc(100% + 8px); 
   left: 0;
   right: 0;
   background-color: var(--bg-secondary);
@@ -736,7 +705,6 @@ h1, h2, h3, h4 {
   border-radius: var(--border-radius-full);
 }
 
-/* --- Recent Searches Section --- */
 .recent-searches-section {
   padding: 2.5rem 0;
   border-bottom: 1px solid var(--border-color);
@@ -793,14 +761,12 @@ h1, h2, h3, h4 {
   background-color: var(--bg-secondary);
 }
 
-/* --- Search Result Section --- */
 .search-result-section {
   background-color: var(--bg-secondary);
   border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
 }
 
-/* The main result card layout */
 .result-card {
   display: flex;
   gap: 2.5rem;
@@ -812,7 +778,6 @@ h1, h2, h3, h4 {
   box-shadow: var(--shadow-md);
 }
 
-/* Device icon on the left */
 .result-icon {
   flex-shrink: 0;
   width: 140px;
@@ -869,7 +834,6 @@ h1, h2, h3, h4 {
   color: var(--text-primary);
 }
 
-/* Component name preview badges */
 .result-components-preview {
   display: flex;
   flex-wrap: wrap;
@@ -895,7 +859,6 @@ h1, h2, h3, h4 {
   color: var(--text-secondary);
 }
 
-/* --- No-Result Card --- */
 .no-result-card {
   text-align: center;
   padding: 4rem 2rem;
@@ -932,7 +895,6 @@ h1, h2, h3, h4 {
   opacity: 0.7;
 }
 
-/* --- Responsive adjustments for result card on mobile --- */
 @media (max-width: 640px) {
   .result-card {
     flex-direction: column;
@@ -961,21 +923,12 @@ h1, h2, h3, h4 {
   }
 }
 
-
-/* ==========================================================
-   DEVICE PAGE STYLES — device.html
-   Added in Stage 3 of TechLens development.
-   All values use existing CSS variables for dark/light theme support.
-   ========================================================== */
-
-/* --- Device Hero Section --- */
 .device-hero-section {
   padding: 8rem 0 4rem;
   background: radial-gradient(circle at top left, var(--bg-secondary) 0%, var(--bg-primary) 100%);
   border-bottom: 1px solid var(--border-color);
 }
 
-/* Two-column layout: text left, device icon right */
 .device-hero-layout {
   display: flex;
   align-items: center;
@@ -1001,7 +954,6 @@ h1, h2, h3, h4 {
   border: 1px solid var(--border-color);
 }
 
-/* Small category label above device name */
 .device-category-badge {
   display: inline-block;
   font-size: 0.75rem;
@@ -1025,7 +977,6 @@ h1, h2, h3, h4 {
   line-height: 1.7;
 }
 
-/* Row of info badges (component count, complexity) */
 .device-hero-meta {
   display: flex;
   flex-wrap: wrap;
@@ -1045,7 +996,6 @@ h1, h2, h3, h4 {
   border-radius: var(--border-radius-full);
 }
 
-/* --- Breadcrumb Navigation --- */
 .breadcrumb {
   display: flex;
   align-items: center;
@@ -1072,7 +1022,6 @@ h1, h2, h3, h4 {
   font-weight: 500;
 }
 
-/* --- Device Facts / Overview Section --- */
 .device-facts-section {
   padding: 3rem 0;
 }
@@ -1125,7 +1074,6 @@ h1, h2, h3, h4 {
   font-weight: 500;
 }
 
-/* --- Architecture Diagram Section --- */
 .architecture-section {
   overflow: hidden;
 }
@@ -1143,7 +1091,6 @@ h1, h2, h3, h4 {
   gap: 0;
 }
 
-/* The root node: device name + icon at the top */
 .arch-root {
   display: flex;
   flex-direction: column;
@@ -1167,14 +1114,12 @@ h1, h2, h3, h4 {
   letter-spacing: 2px;
 }
 
-/* Vertical line from root to horizontal line */
 .arch-connector-vertical {
   width: 2px;
   height: 32px;
   background-color: var(--border-color);
 }
 
-/* Horizontal bar that the component nodes hang from */
 .arch-connector-horizontal {
   width: 80%;
   max-width: 720px;
@@ -1184,7 +1129,6 @@ h1, h2, h3, h4 {
   position: relative;
 }
 
-/* Component nodes row */
 .arch-nodes {
   display: flex;
   justify-content: center;
@@ -1217,7 +1161,6 @@ h1, h2, h3, h4 {
   text-align: center;
 }
 
-/* --- Components Section --- */
 .components-section {
   min-height: 400px;
 }
@@ -1228,7 +1171,6 @@ h1, h2, h3, h4 {
   font-size: 1rem;
 }
 
-/* Filter input row */
 .component-filter-wrapper {
   position: relative;
   margin-bottom: 2rem;
@@ -1272,7 +1214,6 @@ h1, h2, h3, h4 {
   padding: 2rem 0;
 }
 
-/* Component cards grid — 3 columns desktop, 2 tablet, 1 mobile */
 .component-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1291,7 +1232,6 @@ h1, h2, h3, h4 {
   }
 }
 
-/* Individual component card */
 .component-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -1301,7 +1241,7 @@ h1, h2, h3, h4 {
   flex-direction: column;
   gap: 1rem;
   transition: all var(--transition-normal);
-  /* Consistent height across the grid */
+
   min-height: 200px;
 }
 
@@ -1338,7 +1278,6 @@ h1, h2, h3, h4 {
   line-height: 1.5;
 }
 
-/* "Learn More" link button at card bottom */
 .learn-more-btn {
   display: inline-flex;
   align-items: center;
@@ -1358,7 +1297,6 @@ h1, h2, h3, h4 {
   gap: 0.65rem;
 }
 
-/* --- Not Found State --- */
 .not-found-section {
   min-height: calc(100vh - 200px);
   display: flex;
@@ -1382,7 +1320,6 @@ h1, h2, h3, h4 {
   margin-bottom: 2rem;
 }
 
-/* --- Component Preview Toast Notification --- */
 .component-toast {
   position: fixed;
   bottom: 2rem;
@@ -1394,7 +1331,7 @@ h1, h2, h3, h4 {
   box-shadow: var(--shadow-lg);
   max-width: 380px;
   width: calc(100% - 2rem);
-  /* Start off-screen below, slide up on .toast-visible */
+
   transform: translateY(120%);
   opacity: 0;
   transition: transform 0.35s ease, opacity 0.35s ease;
@@ -1457,7 +1394,6 @@ h1, h2, h3, h4 {
   color: var(--text-primary);
 }
 
-/* --- Responsive adjustments for device hero on mobile --- */
 @media (max-width: 768px) {
   .device-hero-layout {
     flex-direction: column-reverse;
@@ -1489,27 +1425,17 @@ h1, h2, h3, h4 {
     width: 95%;
   }
 
-
   .component-filter-wrapper {
     max-width: 100%;
   }
 }
 
-
-/* ==========================================================
-   COMPONENT DETAIL PAGE STYLES — component.html
-   Added in Stage 4 of TechLens development.
-   Uses existing CSS variables for automatic dark/light theme.
-   ========================================================== */
-
-/* --- Component Hero (Header) Section --- */
 .comp-header-section {
   padding: 8rem 0 3.5rem;
   background: radial-gradient(circle at top right, var(--bg-secondary) 0%, var(--bg-primary) 100%);
   border-bottom: 1px solid var(--border-color);
 }
 
-/* Two-column layout: text left, icon right */
 .comp-hero-layout {
   display: flex;
   align-items: flex-start;
@@ -1535,7 +1461,6 @@ h1, h2, h3, h4 {
   border: 1px solid var(--border-color);
 }
 
-/* Small "Device Name Component" label above h1 */
 .comp-device-label {
   display: inline-flex;
   align-items: center;
@@ -1562,7 +1487,6 @@ h1, h2, h3, h4 {
   margin-bottom: 1.75rem;
 }
 
-/* Outline button variant for Back button */
 .btn-outline {
   display: inline-flex;
   align-items: center;
@@ -1585,10 +1509,9 @@ h1, h2, h3, h4 {
   color: var(--text-primary);
 }
 
-/* --- Sticky Section Navigation --- */
 .section-nav {
   position: sticky;
-  top: 64px; /* below the main navbar */
+  top: 64px; 
   z-index: 90;
   background-color: var(--bg-secondary);
   border-bottom: 1px solid var(--border-color);
@@ -1599,7 +1522,7 @@ h1, h2, h3, h4 {
   align-items: center;
   gap: 0;
   overflow-x: auto;
-  scrollbar-width: none; /* Firefox */
+  scrollbar-width: none; 
   -webkit-overflow-scrolling: touch;
   max-width: 1200px;
   margin: 0 auto;
@@ -1632,12 +1555,10 @@ h1, h2, h3, h4 {
   border-bottom-color: var(--accent-color);
 }
 
-/* --- Content Sections (generic wrapper) --- */
 .comp-content-section {
-  /* Padding is provided by .section from the base stylesheet */
+
 }
 
-/* --- Overview Section --- */
 .comp-description {
   font-size: 1.05rem;
   color: var(--text-secondary);
@@ -1646,7 +1567,6 @@ h1, h2, h3, h4 {
   margin-bottom: 2rem;
 }
 
-/* Main Function card */
 .function-card {
   background: linear-gradient(135deg, rgba(14, 165, 233, 0.08) 0%, rgba(14, 165, 233, 0.03) 100%);
   border: 1px solid rgba(14, 165, 233, 0.25);
@@ -1675,7 +1595,6 @@ h1, h2, h3, h4 {
   font-weight: 500;
 }
 
-/* Did You Know? fact card */
 .fact-highlight-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -1703,7 +1622,6 @@ h1, h2, h3, h4 {
   line-height: 1.6;
 }
 
-/* --- How It Works Section --- */
 .how-it-works-text {
   font-size: 1.05rem;
   color: var(--text-secondary);
@@ -1726,7 +1644,6 @@ h1, h2, h3, h4 {
   font-size: 0.8rem;
 }
 
-/* Vertical flow diagram */
 .flow-diagram {
   display: flex;
   flex-direction: column;
@@ -1781,11 +1698,10 @@ h1, h2, h3, h4 {
   font-size: 1.5rem;
   color: var(--accent-color);
   line-height: 1;
-  padding: 0.35rem 0 0.35rem 1.9rem; /* align with node text */
+  padding: 0.35rem 0 0.35rem 1.9rem; 
   opacity: 0.6;
 }
 
-/* --- Specifications Section --- */
 .specs-note {
   font-size: 0.9rem;
   color: var(--text-secondary);
@@ -1793,7 +1709,6 @@ h1, h2, h3, h4 {
   font-style: italic;
 }
 
-/* 3-column grid — collapses on smaller screens */
 .specs-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1837,7 +1752,6 @@ h1, h2, h3, h4 {
   color: var(--text-primary);
 }
 
-/* --- Connections Section --- */
 .connections-subtitle {
   color: var(--text-secondary);
   margin-bottom: 2rem;
@@ -1845,7 +1759,6 @@ h1, h2, h3, h4 {
   max-width: 680px;
 }
 
-/* Relationship visual diagram */
 .relationship-visual {
   display: flex;
   flex-direction: column;
@@ -1863,7 +1776,6 @@ h1, h2, h3, h4 {
   justify-content: center;
 }
 
-/* Node base styles */
 .rel-node {
   display: flex;
   flex-direction: column;
@@ -1884,7 +1796,6 @@ h1, h2, h3, h4 {
   color: inherit;
 }
 
-/* Selected (current) component */
 .rel-node-selected {
   background: rgba(14, 165, 233, 0.12);
   border: 2px solid var(--accent-color);
@@ -1892,7 +1803,6 @@ h1, h2, h3, h4 {
   box-shadow: 0 0 16px var(--accent-glow);
 }
 
-/* Connected component nodes — clickable */
 .rel-node-connected {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
@@ -1905,7 +1815,6 @@ h1, h2, h3, h4 {
   transform: translateY(-2px);
 }
 
-/* Arrow between centre and connected nodes */
 .rel-arrow {
   display: flex;
   flex-direction: column;
@@ -1920,7 +1829,6 @@ h1, h2, h3, h4 {
   letter-spacing: 0.5px;
 }
 
-/* Grid of connected component nodes */
 .rel-connected {
   display: flex;
   flex-wrap: wrap;
@@ -1928,7 +1836,6 @@ h1, h2, h3, h4 {
   gap: 1rem;
 }
 
-/* Connection chips row */
 .connections-chips {
   display: flex;
   flex-wrap: wrap;
@@ -1967,7 +1874,6 @@ h1, h2, h3, h4 {
   margin-left: 0.2rem;
 }
 
-/* --- Common Problems Section --- */
 .problems-subtitle {
   color: var(--text-secondary);
   font-size: 1rem;
@@ -1991,7 +1897,7 @@ h1, h2, h3, h4 {
 }
 
 .problem-card:hover {
-  border-color: rgba(245, 158, 11, 0.4); /* amber warning tint */
+  border-color: rgba(245, 158, 11, 0.4); 
 }
 
 .problem-header {
@@ -2002,7 +1908,7 @@ h1, h2, h3, h4 {
 }
 
 .problem-icon {
-  color: #f59e0b; /* amber */
+  color: #f59e0b; 
   display: flex;
   align-items: center;
   flex-shrink: 0;
@@ -2020,7 +1926,6 @@ h1, h2, h3, h4 {
   line-height: 1.6;
 }
 
-/* Troubleshoot CTA at bottom of problems section */
 .troubleshoot-cta {
   display: flex;
   flex-direction: column;
@@ -2037,10 +1942,9 @@ h1, h2, h3, h4 {
   border: 1px solid var(--border-color);
   padding: 0.75rem 1rem;
   border-radius: var(--border-radius-md);
-  display: none; /* shown via JS */
+  display: none; 
 }
 
-/* --- Related Components Section --- */
 .related-subtitle {
   color: var(--text-secondary);
   font-size: 1rem;
@@ -2129,13 +2033,11 @@ h1, h2, h3, h4 {
   justify-content: flex-start;
 }
 
-/* --- Shared utility for muted text --- */
 .text-muted {
   color: var(--text-secondary);
   font-size: 1rem;
 }
 
-/* --- Responsive adjustments for component hero on mobile --- */
 @media (max-width: 768px) {
   .comp-hero-layout {
     flex-direction: column-reverse;
@@ -2181,7 +2083,6 @@ h1, h2, h3, h4 {
   }
 }
 
-/* --- No-Result Banner (homepage, dynamically injected) --- */
 .no-result-banner {
   padding: 2rem 0 1rem;
 }
@@ -2227,11 +2128,6 @@ h1, h2, h3, h4 {
   margin-top: 0.5rem;
 }
 
-/* =========================================================
-   FOOTER SCROLL REVEAL — index.html only
-   The footer starts invisible and slides up into view
-   when the user scrolls to it (triggered via IntersectionObserver in script.js).
-   ========================================================= */
 .footer {
   opacity: 0;
   transform: translateY(40px);

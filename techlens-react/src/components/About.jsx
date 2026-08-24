@@ -1,13 +1,7 @@
-// About.jsx
-// The About page for TechLens.
-// Contains:
-//   - Page hero banner
-//   - "How TechLens Works" — 3 step section (Search → Explore → Understand)
-//   - "Built for curious minds" mission card
-// onNavigate is passed as a prop so the "Start Exploring" button can navigate to Explore.
+
 
 function About({ onNavigate }) {
-  // The three steps for "How TechLens Works"
+
   const steps = [
     {
       id: 1,
@@ -81,7 +75,7 @@ function About({ onNavigate }) {
 
   return (
     <div style={{ paddingTop: "5rem" }}>
-      {/* ── Page Hero ────────────────────────────────────────── */}
+      {}
       <section
         className="hero"
         style={{ minHeight: "30vh", padding: "6rem 1.5rem 3rem" }}
@@ -97,16 +91,16 @@ function About({ onNavigate }) {
         </div>
       </section>
 
-      {/* ── How TechLens Works ───────────────────────────────── */}
+      {}
       <section className="how-it-works section bg-alt">
         <div className="container">
           <h2 className="section-title text-center">How TechLens Works</h2>
 
-          {/* Steps rendered using .map() — demonstrates reusability with arrays */}
+          {}
           <div className="steps-container">
             {steps.map((step, index) => (
               <>
-                {/* Step item */}
+                {}
                 <div className="step-item" key={step.id}>
                   <div className="step-icon">
                     <span className="step-number">{step.id}</span>
@@ -116,7 +110,7 @@ function About({ onNavigate }) {
                   <p className="step-desc">{step.description}</p>
                 </div>
 
-                {/* Connector line between steps (not after the last one) */}
+                {}
                 {index < steps.length - 1 && (
                   <div className="step-connector" key={`connector-${step.id}`} />
                 )}
@@ -126,7 +120,7 @@ function About({ onNavigate }) {
         </div>
       </section>
 
-      {/* ── Mission Card ─────────────────────────────────────── */}
+      {}
       <section className="cta-section section">
         <div className="container text-center">
           <div className="cta-card">
@@ -136,7 +130,7 @@ function About({ onNavigate }) {
               wants to demystify modern electronics. Understand the hardware that
               runs our digital world — one component at a time.
             </p>
-            {/* Button navigates to Explore page using the onNavigate prop */}
+            {}
             <button
               className="btn btn-primary"
               onClick={() => onNavigate("explore")}

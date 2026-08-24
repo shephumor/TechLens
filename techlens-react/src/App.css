@@ -1,6 +1,5 @@
-/* TechLens - Main Stylesheet (Eval 2 - React version) */
 
-/* --- 1. CSS Variables / Tokens --- */
+
 :root {
   --bg-primary: #0b1121;
   --bg-secondary: #131c31;
@@ -32,7 +31,6 @@
   --container-width: 1200px;
 }
 
-/* Light Theme Overrides */
 [data-theme="light"] {
   --bg-primary: #f8fafc;
   --bg-secondary: #ffffff;
@@ -50,7 +48,6 @@
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
 
-/* --- 2. Reset & Base Styles --- */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -89,7 +86,6 @@ img, svg {
   max-width: 100%;
 }
 
-/* --- 3. Layout & Utilities --- */
 .container {
   max-width: var(--container-width);
   margin: 0 auto;
@@ -112,7 +108,6 @@ img, svg {
   color: var(--accent-color);
 }
 
-/* --- 4. Typography --- */
 h1, h2, h3, h4 {
   font-weight: 700;
   line-height: 1.2;
@@ -124,7 +119,6 @@ h1, h2, h3, h4 {
   margin-bottom: 2.5rem;
 }
 
-/* --- 5. Buttons --- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -146,7 +140,6 @@ h1, h2, h3, h4 {
   transform: translateY(-2px);
 }
 
-/* --- 6. Navbar --- */
 .navbar {
   position: fixed;
   top: 0;
@@ -226,7 +219,6 @@ h1, h2, h3, h4 {
   background-color: var(--border-color);
 }
 
-/* --- 7. Hero --- */
 .hero {
   padding: 10rem 1.5rem 6rem;
   display: flex;
@@ -257,7 +249,6 @@ h1, h2, h3, h4 {
   margin-right: auto;
 }
 
-/* --- 8. Search --- */
 .search-container {
   width: 100%;
   max-width: 600px;
@@ -337,7 +328,6 @@ h1, h2, h3, h4 {
   border-color: var(--accent-color);
 }
 
-/* --- 9. Device Grid --- */
 .popular-devices {
   background-color: var(--bg-secondary);
 }
@@ -432,7 +422,6 @@ h1, h2, h3, h4 {
   gap: 0.75rem;
 }
 
-/* --- 10. Device Detail View --- */
 .device-detail {
   padding-top: 6rem;
   min-height: 100vh;
@@ -521,7 +510,6 @@ h1, h2, h3, h4 {
   font-weight: 600;
 }
 
-/* --- 11. Components Section --- */
 .components-section {
   padding: 4rem 0;
 }
@@ -542,7 +530,6 @@ h1, h2, h3, h4 {
   gap: 1.5rem;
 }
 
-/* --- 12. Component Card --- */
 .component-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -588,7 +575,6 @@ h1, h2, h3, h4 {
   line-height: 1.5;
 }
 
-/* --- 13. No Results --- */
 .no-results {
   text-align: center;
   padding: 4rem 2rem;
@@ -601,7 +587,6 @@ h1, h2, h3, h4 {
   color: var(--text-primary);
 }
 
-/* --- 14. Section Headers --- */
 .section-header {
   text-align: center;
   margin-bottom: 3rem;
@@ -614,7 +599,6 @@ h1, h2, h3, h4 {
   margin: 0 auto;
 }
 
-/* --- 15. Footer --- */
 .footer {
   background-color: var(--bg-secondary);
   border-top: 1px solid var(--border-color);
@@ -669,7 +653,6 @@ h1, h2, h3, h4 {
   font-size: 0.875rem;
 }
 
-/* --- 16. How TechLens Works Steps --- */
 .steps-container {
   display: flex;
   flex-direction: column;
@@ -756,7 +739,6 @@ h1, h2, h3, h4 {
   }
 }
 
-/* --- 17. CTA Card (About page) --- */
 .cta-card {
   background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
   padding: 4rem 2rem;
@@ -775,8 +757,6 @@ h1, h2, h3, h4 {
   max-width: 600px;
   margin: 0 auto 2rem;
 }
-
-/* --- 18. Responsive --- */
 
 @media (max-width: 768px) {
   .nav-links {

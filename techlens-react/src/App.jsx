@@ -8,43 +8,31 @@ import "./App.css";
 import devices from "./data";
 
 function App() {
-  // State 1: Controls dark/light theme
+
   const [darkMode, setDarkMode] = useState(true);
 
-  // State 2: Tracks which page is currently shown
-  // "home" = landing page, "explore" = device list, "device" = device detail
   const [currentPage, setCurrentPage] = useState("home");
 
-  // State 3: Tracks which device the user has selected
   const [selectedDevice, setSelectedDevice] = useState(null);
 
-  // State 4: Tracks the current search term
   const [searchTerm, setSearchTerm] = useState("");
 
-  // Toggle between dark and light mode
   function handleToggleTheme() {
     setDarkMode(!darkMode);
   }
 
-  // Called when the user types in the search bar (updates text live)
   function handleSearch(term) {
     setSearchTerm(term);
   }
 
-  // Called when the user SUBMITS a search from the Home page.
-  // 1. Try exact name match (e.g. "Laptop", "gaming pc")
-  // 2. If no exact match, try partial — if only ONE device matches, open it
-  // 3. If multiple or zero matches, go to Explore with the filtered list
   function handleSearchSubmit(term) {
     const trimmed = term.trim();
     if (!trimmed) return;
 
-    // Step 1 — exact match (case-insensitive + trimmed)
     let match = devices.find(
       (device) => device.name.toLowerCase() === trimmed.toLowerCase()
     );
 
-    // Step 2 — partial match (only if exactly one device matches)
     if (!match) {
       const partialMatches = devices.filter((device) =>
         device.name.toLowerCase().includes(trimmed.toLowerCase())
@@ -55,19 +43,18 @@ function App() {
     }
 
     if (match) {
-      // Found a clear match — open device detail directly
+
       setSelectedDevice(match);
       setCurrentPage("device");
       setSearchTerm("");
     } else {
-      // No clear match — go to Explore with filtered results
+
       setSearchTerm(trimmed);
       setCurrentPage("explore");
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // Called when the user clicks a nav link
   function handleNavigate(page) {
     setCurrentPage(page);
     setSelectedDevice(null);
@@ -75,14 +62,12 @@ function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // Called when the user clicks "Explore Device" on a DeviceCard
   function handleSelectDevice(device) {
     setSelectedDevice(device);
     setCurrentPage("device");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // Called when the user clicks "Back" from the device detail view
   function handleGoBack() {
     setSelectedDevice(null);
     setCurrentPage("explore");
@@ -98,7 +83,7 @@ function App() {
         onNavigate={handleNavigate}
       />
 
-      {/* Page routing using conditional rendering */}
+      {}
       {currentPage === "home" && (
         <>
           <Hero
@@ -138,7 +123,6 @@ function App() {
   );
 }
 
-// ─── DeviceDetail ─────────────────────────────────────────────────────────────
 import ComponentCard from "./components/ComponentCard";
 
 function DeviceDetail({ device, onGoBack }) {
@@ -146,7 +130,7 @@ function DeviceDetail({ device, onGoBack }) {
     <div className="device-detail">
       <div className="device-detail-hero">
         <div className="container">
-          {/* Back button */}
+          {}
           <button className="back-btn" onClick={onGoBack}>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -165,7 +149,7 @@ function DeviceDetail({ device, onGoBack }) {
             Back to Devices
           </button>
 
-          {/* Device header */}
+          {}
           <div className="device-detail-header">
             <div className="device-detail-icon">
               <DeviceIcon iconKey={device.iconKey} size={52} />
@@ -175,7 +159,7 @@ function DeviceDetail({ device, onGoBack }) {
               <h1>{device.name}</h1>
               <p>{device.description}</p>
 
-              {/* Device facts as small badges */}
+              {}
               <div className="device-facts">
                 {Object.entries(device.facts).map(([label, value]) => (
                   <div className="device-fact-item" key={label}>
@@ -189,7 +173,7 @@ function DeviceDetail({ device, onGoBack }) {
         </div>
       </div>
 
-      {/* Components section */}
+      {}
       <div className="components-section">
         <div className="container">
           <h2>Inside the {device.name}</h2>
@@ -213,7 +197,6 @@ function DeviceDetail({ device, onGoBack }) {
   );
 }
 
-// ─── DeviceIcon helper ─────────────────────────────────────────────────────────
 export function DeviceIcon({ iconKey, size = 48 }) {
   const s = size;
 
@@ -277,7 +260,6 @@ export function DeviceIcon({ iconKey, size = 48 }) {
     );
   }
 
-  // Default icon
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
       <rect x="9" y="9" width="6" height="6" />

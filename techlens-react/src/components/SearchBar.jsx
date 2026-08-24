@@ -1,19 +1,13 @@
-// SearchBar.jsx
-// A controlled input component for searching devices.
-// onSearch — updates the text live (for filtering on Explore page)
-// onSearchSubmit — called when user presses Enter or clicks the search button,
-//                  which navigates to the Explore page with results
 
 function SearchBar({ searchTerm, onSearch, onSearchSubmit }) {
   const suggestions = ["Laptop", "Smartphone", "Gaming PC", "Camera", "Smartwatch", "Drone"];
 
-  // Called every time the user types in the input
+
   function handleChange(event) {
     onSearch(event.target.value);
   }
 
-  // Called when the form is submitted (Enter key or search button click)
-  // Navigates to the Explore page with the current search term
+
   function handleSubmit(event) {
     event.preventDefault();
     if (onSearchSubmit) {
@@ -21,7 +15,7 @@ function SearchBar({ searchTerm, onSearch, onSearchSubmit }) {
     }
   }
 
-  // Called when a suggestion chip is clicked
+
   function handleSuggestionClick(suggestion) {
     onSearch(suggestion);
     if (onSearchSubmit) {
@@ -33,7 +27,7 @@ function SearchBar({ searchTerm, onSearch, onSearchSubmit }) {
     <div className="search-container">
       <div className="search-input-wrapper">
         <form className="search-form" onSubmit={handleSubmit}>
-          {/* Controlled input: value always reflects the searchTerm state */}
+
           <input
             type="text"
             className="search-input"
@@ -61,7 +55,7 @@ function SearchBar({ searchTerm, onSearch, onSearchSubmit }) {
         </form>
       </div>
 
-      {/* Popular suggestion chips — rendered using .map() */}
+
       <div className="search-suggestions">
         <span className="suggestion-label">Popular:</span>
         {suggestions.map((suggestion) => (

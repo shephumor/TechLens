@@ -1,35 +1,12 @@
-/**
- * TechLens - Device Explorer Page Logic (device.js)
- *
- * This script runs only on device.html.
- * It reads the device ID from the URL, finds the matching device
- * in the DEVICES array (from data.js), and dynamically builds
- * the entire page content.
- *
- * Key Concepts Demonstrated:
- *   - URLSearchParams (reading query parameters)
- *   - Array.find() and Array.filter()
- *   - Template literals for HTML rendering
- *   - DOM manipulation
- *   - Event listeners
- *   - Conditional rendering
- *   - localStorage
- *
- * Depends on: js/data.js (loaded first in device.html)
- */
+
 
 document.addEventListener('DOMContentLoaded', () => {
-
-    // =========================================================
-    // 1. THEME — restore saved preference (shared with index.html)
-    // =========================================================
 
     const htmlElement    = document.documentElement;
     const themeToggleBtn = document.getElementById('themeToggle');
     const mobileToggle   = document.getElementById('mobileToggle');
     const navMenu        = document.getElementById('navMenu');
 
-    // Restore theme from localStorage so it persists across pages
     const savedTheme = localStorage.getItem('techlens_theme');
     if (savedTheme) {
         htmlElement.setAttribute('data-theme', savedTheme);
@@ -41,10 +18,6 @@ document.addEventListener('DOMContentLoaded', () => {
         htmlElement.setAttribute('data-theme', next);
         localStorage.setItem('techlens_theme', next);
     });
-
-    // =========================================================
-    // 2. MOBILE NAVIGATION
-    // =========================================================
 
     mobileToggle.addEventListener('click', () => {
         mobileToggle.classList.toggle('active');
@@ -60,40 +33,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // =========================================================
-    // 3. READ DEVICE ID FROM URL
-    // =========================================================
-
-    /**
-     * getSelectedDevice()
-     * Reads the "id" query parameter from the current URL.
-     * Uses that ID to find and return the matching device object.
-     *
-     * Example URL: device.html?id=smartphone
-     * Returns: the Smartphone object from DEVICES array, or null.
-     *
-     * @returns {object|null} - Matching device from DEVICES, or null.
-     */
     function getSelectedDevice() {
-        // URLSearchParams parses the URL query string
+
         const params   = new URLSearchParams(window.location.search);
-        const deviceId = params.get('id'); // gets the value of ?id=...
+        const deviceId = params.get('id'); 
 
         if (!deviceId) return null;
 
-        // Array.find() returns the first object whose .id matches
         return DEVICES.find(device => device.id === deviceId) || null;
     }
 
-    // =========================================================
-    // 4. SVG ICON LIBRARY (same as script.js — self-contained)
-    // =========================================================
-
-    /**
-     * getDeviceIcon(iconKey, size)
-     * Returns an inline SVG string for a given device type.
-     * Keeps icons self-contained without needing an icon font.
-     */
     function getDeviceIcon(iconKey, size = 64) {
         const s = `width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"`;
 
@@ -109,11 +58,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return icons[iconKey] || icons["laptop"];
     }
 
-    /**
-     * getComponentIcon(iconKey, size)
-     * Returns an inline SVG for a specific component type.
-     * Multiple component types may share the same icon (e.g. all sensors).
-     */
     function getComponentIcon(iconKey, size = 32) {
         const s = `width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"`;
 
@@ -136,18 +80,9 @@ document.addEventListener('DOMContentLoaded', () => {
             "audio":    `<svg ${s}><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>`,
         };
 
-        return icons[iconKey] || icons["sensor"]; // fallback to sensor
+        return icons[iconKey] || icons["sensor"]; 
     }
 
-    // =========================================================
-    // 5. RENDER — "Device Not Found" state
-    // =========================================================
-
-    /**
-     * renderNotFound()
-     * Displayed when the URL has an invalid or missing device ID.
-     * Shows a friendly message with a button to return to the homepage.
-     */
     function renderNotFound() {
         document.title = 'Device Not Found — TechLens';
 
@@ -169,21 +104,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    // =========================================================
-    // 6. RENDER — Device Hero Section
-    // =========================================================
-
-    /**
-     * renderDeviceHero(device)
-     * Renders the top section of device.html:
-     *   - Breadcrumb navigation
-     *   - Category badge, device name, description
-     *   - Device visual icon
-     *   - Quick component count
-     *   - "Explore Components" scroll button
-     *
-     * @param {object} device - The selected device object.
-     */
     function renderDeviceHero(device) {
         const heroSection = document.getElementById('deviceHero');
 
@@ -231,7 +151,6 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `;
 
-        // Smooth scroll to components section when button is clicked
         document.getElementById('scrollToComponentsBtn').addEventListener('click', () => {
             document.getElementById('componentsSection').scrollIntoView({
                 behavior: 'smooth',
@@ -240,21 +159,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // =========================================================
-    // 7. RENDER — Device Overview / Quick Facts
-    // =========================================================
-
-    /**
-     * renderDeviceFacts(device)
-     * Renders a compact "Device Overview" panel showing key facts.
-     * Data comes from device.facts in data.js — nothing is hardcoded here.
-     *
-     * @param {object} device - The selected device object.
-     */
     function renderDeviceFacts(device) {
         const factsSection = document.getElementById('deviceFacts');
 
-        // Build one row per fact key/value pair
         const factsHTML = Object.entries(device.facts)
             .map(([key, value]) => `
                 <div class="fact-row">
@@ -278,22 +185,9 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    // =========================================================
-    // 8. RENDER — Device Architecture Diagram
-    // =========================================================
-
-    /**
-     * renderDeviceArchitecture(device)
-     * Renders a simple visual diagram showing the device at the top
-     * and its first few components branching below.
-     * Built entirely with HTML/CSS — no diagram library needed.
-     *
-     * @param {object} device - The selected device object.
-     */
     function renderDeviceArchitecture(device) {
         const archSection = document.getElementById('architectureSection');
 
-        // Use up to 5 components for the diagram (keeps it clean)
         const diagramComponents = device.components.slice(0, 5);
 
         const nodeBoxes = diagramComponents
@@ -329,21 +223,8 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    // =========================================================
-    // 9. RENDER — Component Cards
-    // =========================================================
-
-    /**
-     * renderComponents(device, componentsToShow)
-     * Renders the component explorer grid.
-     * Each card shows the component icon, name, description, and a Learn More button.
-     *
-     * @param {object} device - The selected device (used for Learn More links).
-     * @param {Array}  componentsToShow - Array of component objects to display.
-     *                                    Defaults to all device components.
-     */
     function renderComponents(device, componentsToShow) {
-        // If no specific list provided, show all components
+
         if (!componentsToShow) {
             componentsToShow = device.components;
         }
@@ -351,7 +232,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const gridEl = document.getElementById('componentGrid');
         const noResultEl = document.getElementById('componentFilterNoResult');
 
-        // Handle the "nothing matched" case for the filter
         if (componentsToShow.length === 0) {
             gridEl.innerHTML = '';
             noResultEl.classList.remove('hidden');
@@ -360,7 +240,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         noResultEl.classList.add('hidden');
 
-        // Build one card per component
         gridEl.innerHTML = componentsToShow
             .map(component => `
                 <div class="component-card" data-component-id="${component.id}">
@@ -381,33 +260,18 @@ document.addEventListener('DOMContentLoaded', () => {
             `)
             .join('');
 
-        // Attach Learn More handlers after cards are in the DOM
         wireLearnMoreButtons(device);
     }
 
-    // =========================================================
-    // 10. COMPONENT FILTER
-    // =========================================================
-
-    /**
-     * filterComponents(device, query)
-     * Filters the device's component list based on the search query.
-     * Re-renders only the matching components.
-     * Called every time the user types in the component search input.
-     *
-     * @param {object} device - The selected device.
-     * @param {string} query  - The current text in the filter input.
-     */
     function filterComponents(device, query) {
         const normalised = query.trim().toLowerCase();
 
         if (!normalised) {
-            // Empty query → show all components
+
             renderComponents(device, device.components);
             return;
         }
 
-        // Array.filter() keeps only components whose name contains the query
         const matches = device.components.filter(c =>
             c.name.toLowerCase().includes(normalised)
         );
@@ -415,21 +279,6 @@ document.addEventListener('DOMContentLoaded', () => {
         renderComponents(device, matches);
     }
 
-    // =========================================================
-    // 11. LEARN MORE — navigate to component.html
-    // =========================================================
-
-    /**
-     * wireLearnMoreButtons(device)
-     * Attaches click handlers to each "Learn More" button in the component grid.
-     * Navigates the browser to component.html with device and component IDs
-     * encoded as URL query parameters so component.js can retrieve them.
-     *
-     * Example URL produced:
-     *   component.html?device=laptop&component=cpu
-     *
-     * @param {object} device - The selected device.
-     */
     function wireLearnMoreButtons(device) {
         const buttons = document.querySelectorAll('.learn-more-btn');
 
@@ -438,28 +287,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 const componentId = btn.dataset.componentId;
                 const deviceId    = btn.dataset.deviceId;
 
-                // Navigate to the reusable component detail page
                 window.location.href =
                     `component.html?device=${deviceId}&component=${componentId}`;
             });
         });
     }
 
-    // =========================================================
-    // 12. RENDER — Full Components Section
-    // =========================================================
-
-    /**
-     * renderComponentsSection(device)
-     * Builds the entire "What's Inside a [Device]?" section.
-     * Includes:
-     *   - Dynamic title
-     *   - Filter/search input
-     *   - Component cards grid
-     *   - No-result state
-     *
-     * @param {object} device - The selected device.
-     */
     function renderComponentsSection(device) {
         const section = document.getElementById('componentsSection');
 
@@ -491,28 +324,15 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `;
 
-        // Render all components initially
         renderComponents(device, device.components);
 
-        // Attach live filter event
         document.getElementById('componentFilterInput').addEventListener('input', (e) => {
             filterComponents(device, e.target.value);
         });
     }
 
-    // =========================================================
-    // 13. RENDER DEVICE — main function
-    // =========================================================
-
-    /**
-     * renderDevice(device)
-     * Orchestrates all rendering for a valid device page.
-     * Updates the page title and calls every section render function.
-     *
-     * @param {object} device - The device to display.
-     */
     function renderDevice(device) {
-        // Update browser tab title
+
         document.title = `${device.name} — TechLens`;
 
         renderDeviceHero(device);
@@ -521,24 +341,16 @@ document.addEventListener('DOMContentLoaded', () => {
         renderComponentsSection(device);
     }
 
-    // =========================================================
-    // 14. FOOTER YEAR
-    // =========================================================
-
     const yearSpan = document.getElementById('currentYear');
     if (yearSpan) yearSpan.textContent = new Date().getFullYear();
-
-    // =========================================================
-    // 15. INITIALISE — start everything
-    // =========================================================
 
     const selectedDevice = getSelectedDevice();
 
     if (selectedDevice) {
         renderDevice(selectedDevice);
     } else {
-        // Invalid or missing ?id= parameter
+
         renderNotFound();
     }
 
-}); // end DOMContentLoaded
+}); 

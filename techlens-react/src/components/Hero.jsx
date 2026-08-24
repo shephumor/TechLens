@@ -1,6 +1,4 @@
-// Hero.jsx
-// The large banner section shown on the Home page only.
-// Contains the headline, subtitle, and the SearchBar component.
+
 
 import SearchBar from "./SearchBar";
 
@@ -17,7 +15,7 @@ function Hero({ searchTerm, onSearch, onSearchSubmit }) {
           how they work from the inside out.
         </p>
 
-        {/* SearchBar receives searchTerm, onSearch, and onSearchSubmit as props */}
+        {}
         <SearchBar
           searchTerm={searchTerm}
           onSearch={onSearch}

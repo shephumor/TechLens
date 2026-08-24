@@ -5,16 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TechLens - Understand the Technology Around You</title>
-    <!-- Modern Typography: Inter -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Main Stylesheet -->
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <!-- Navbar -->
+
     <nav class="navbar">
         <div class="nav-container">
             <a href="#" class="nav-brand">
@@ -35,7 +35,7 @@
                 </ul>
                 <div class="nav-actions">
                     <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-                        <!-- Sun icon for light mode, moon for dark mode -->
+
                         <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round">
@@ -61,7 +61,7 @@
     </nav>
 
     <main>
-        <!-- Hero Section -->
+
         <section class="hero">
             <div class="hero-content">
                 <h1 class="hero-title">Understand the <span class="text-accent">Technology</span> Around You</h1>
@@ -69,7 +69,7 @@
                     work from the inside out.</p>
 
                 <div class="search-container">
-                    <!-- search-input-wrapper gives the dropdown a positioned parent -->
+
                     <div class="search-input-wrapper">
                         <form id="searchForm" class="search-form">
                             <input type="text" id="searchInput" class="search-input" placeholder="Search a device..."
@@ -84,7 +84,6 @@
                             </button>
                         </form>
 
-                        <!-- Live-search dropdown — populated by script.js -->
                         <div id="searchDropdown" class="search-dropdown" role="listbox" aria-label="Search suggestions">
                         </div>
                     </div>
@@ -102,7 +101,6 @@
             </div>
         </section>
 
-        <!-- Recent Searches Section — shown only when localStorage has history -->
         <section id="recentSearchesSection" class="recent-searches-section section hidden">
             <div class="container">
                 <div class="recent-searches-header">
@@ -113,11 +111,8 @@
             </div>
         </section>
 
-
-
     </main>
 
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
@@ -148,9 +143,8 @@
         </div>
     </footer>
 
-    <!-- Device dataset must load before script.js so DEVICES is available -->
     <script src="js/data.js"></script>
-    <!-- Main application logic -->
+
     <script src="js/script.js"></script>
 </body>
 

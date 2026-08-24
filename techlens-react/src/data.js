@@ -1,17 +1,7 @@
-/**
- * TechLens - Device Dataset (data.js)
- * Eval 2: React version
- *
- * Exported as an ES module so components can import it directly.
- * Each device has: id, name, category, shortDescription, iconKey, facts, components[]
- * Each component has: id, name, shortDescription, iconKey
- */
+
 
 const devices = [
 
-  // =========================================================
-  // 1. LAPTOP
-  // =========================================================
   {
     id: "laptop",
     name: "Laptop",
@@ -99,9 +89,6 @@ const devices = [
     ],
   },
 
-  // =========================================================
-  // 2. SMARTPHONE
-  // =========================================================
   {
     id: "smartphone",
     name: "Smartphone",
@@ -189,9 +176,6 @@ const devices = [
     ],
   },
 
-  // =========================================================
-  // 3. GAMING PC
-  // =========================================================
   {
     id: "gaming-pc",
     name: "Gaming PC",
@@ -281,9 +265,6 @@ const devices = [
     ],
   },
 
-  // =========================================================
-  // 4. CAMERA
-  // =========================================================
   {
     id: "camera",
     name: "Camera",
@@ -358,9 +339,6 @@ const devices = [
     ],
   },
 
-  // =========================================================
-  // 5. SMARTWATCH
-  // =========================================================
   {
     id: "smartwatch",
     name: "Smartwatch",
@@ -435,9 +413,6 @@ const devices = [
     ],
   },
 
-  // =========================================================
-  // 6. DRONE
-  // =========================================================
   {
     id: "drone",
     name: "Drone",

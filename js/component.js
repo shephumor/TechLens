@@ -1,32 +1,6 @@
-/**
- * TechLens - Component Detail Page Logic (component.js)
- *
- * Runs only on component.html.
- *
- * Reads two URL parameters:
- *   ?device=laptop&component=cpu
- *
- * Finds the matching device + component in the DEVICES array (data.js),
- * then dynamically builds the entire page with all detail sections.
- *
- * Key JavaScript concepts demonstrated:
- *   - URLSearchParams
- *   - Array.find() and Array.filter()
- *   - Object.entries()
- *   - Template literals
- *   - DOM manipulation
- *   - Event listeners
- *   - IntersectionObserver (for active nav highlight)
- *   - localStorage
- *
- * Depends on: js/data.js (must be loaded first in component.html)
- */
+
 
 document.addEventListener('DOMContentLoaded', () => {
-
-    // =========================================================
-    // 1. THEME — restore preference saved by index.html / device.html
-    // =========================================================
 
     const htmlElement    = document.documentElement;
     const themeToggleBtn = document.getElementById('themeToggle');
@@ -45,10 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('techlens_theme', next);
     });
 
-    // =========================================================
-    // 2. MOBILE NAVIGATION
-    // =========================================================
-
     mobileToggle.addEventListener('click', () => {
         mobileToggle.classList.toggle('active');
         navMenu.classList.toggle('active');
@@ -63,18 +33,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // =========================================================
-    // 3. FOOTER YEAR
-    // =========================================================
-
     const yearSpan = document.getElementById('currentYear');
     if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
-    // =========================================================
-    // 4. ICON LIBRARIES (self-contained SVG, no external library)
-    // =========================================================
-
-    /** Returns an SVG icon for a device type. */
     function getDeviceIcon(iconKey, size = 24) {
         const s = `width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"`;
         const icons = {
@@ -88,7 +49,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return icons[iconKey] || icons["laptop"];
     }
 
-    /** Returns an SVG icon for a component type. */
     function getComponentIcon(iconKey, size = 32) {
         const s = `width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"`;
         const icons = {
@@ -112,20 +72,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return icons[iconKey] || icons["sensor"];
     }
 
-    // =========================================================
-    // 5. READ URL PARAMS
-    // =========================================================
-
-    /**
-     * getComponentFromURL()
-     * Reads the 'device' and 'component' query parameters from the URL.
-     *
-     * Example:
-     *   component.html?device=laptop&component=cpu
-     *   → { deviceId: "laptop", componentId: "cpu" }
-     *
-     * @returns {{ deviceId: string|null, componentId: string|null }}
-     */
     function getComponentFromURL() {
         const params = new URLSearchParams(window.location.search);
         return {
@@ -134,46 +80,16 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
 
-    // =========================================================
-    // 6. FIND DEVICE AND COMPONENT
-    // =========================================================
-
-    /**
-     * findSelectedDevice(deviceId)
-     * Searches the DEVICES array for a device with a matching id.
-     *
-     * @param {string} deviceId - The device id from the URL.
-     * @returns {object|null}   - The device object, or null.
-     */
     function findSelectedDevice(deviceId) {
         if (!deviceId) return null;
         return DEVICES.find(d => d.id === deviceId) || null;
     }
 
-    /**
-     * findSelectedComponent(device, componentId)
-     * Searches the device's components array for a matching component.
-     *
-     * @param {object} device      - The parent device object.
-     * @param {string} componentId - The component id from the URL.
-     * @returns {object|null}      - The component object, or null.
-     */
     function findSelectedComponent(device, componentId) {
         if (!device || !componentId) return null;
         return device.components.find(c => c.id === componentId) || null;
     }
 
-    // =========================================================
-    // 7. RENDER — Not Found error state
-    // =========================================================
-
-    /**
-     * renderNotFound(message)
-     * Displays a professional error state instead of a JavaScript error.
-     * No alert() used.
-     *
-     * @param {string} message - A friendly explanation of what went wrong.
-     */
     function renderNotFound(message) {
         document.title = 'Not Found — TechLens';
         document.getElementById('componentPageContent').innerHTML = `
@@ -196,18 +112,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    // =========================================================
-    // 8. RENDER — Component Header / Hero
-    // =========================================================
-
-    /**
-     * renderComponentHeader(device, component)
-     * Builds the hero section: breadcrumb, component name,
-     * device label, icon, short description, and Back button.
-     *
-     * @param {object} device    - Parent device object.
-     * @param {object} component - The selected component.
-     */
     function renderComponentHeader(device, component) {
         const headerEl = document.getElementById('componentHeader');
 
@@ -250,15 +154,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    // =========================================================
-    // 9. RENDER — Sticky Section Navigation
-    // =========================================================
-
-    /**
-     * renderSectionNav()
-     * Builds the horizontal nav bar with links that smooth-scroll
-     * to each content section. Active state is updated as the user scrolls.
-     */
     function renderSectionNav() {
         const navEl = document.getElementById('sectionNav');
 
@@ -282,46 +177,30 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `;
 
-        // Smooth scroll when a nav link is clicked
         navEl.querySelectorAll('.section-nav-item').forEach(link => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
                 const targetId  = link.dataset.target;
                 const targetEl  = document.getElementById(targetId);
                 if (targetEl) {
-                    // Offset for the sticky nav bar (~56 px)
+
                     const top = targetEl.getBoundingClientRect().top + window.scrollY - 120;
                     window.scrollTo({ top, behavior: 'smooth' });
                 }
-                // Immediately mark this link as active on click
+
                 setActiveNavItem(targetId);
             });
         });
 
-        // Update active nav item as the user scrolls using IntersectionObserver
         setupScrollSpy(sections.map(s => s.id));
     }
 
-    /**
-     * setActiveNavItem(sectionId)
-     * Adds the 'active' class to the nav link matching sectionId
-     * and removes it from all others.
-     *
-     * @param {string} sectionId - The id of the currently visible section.
-     */
     function setActiveNavItem(sectionId) {
         document.querySelectorAll('.section-nav-item').forEach(link => {
             link.classList.toggle('active', link.dataset.target === sectionId);
         });
     }
 
-    /**
-     * setupScrollSpy(sectionIds)
-     * Uses IntersectionObserver to detect which section is in view
-     * and updates the nav highlight accordingly.
-     *
-     * @param {string[]} sectionIds - Array of section element ids.
-     */
     function setupScrollSpy(sectionIds) {
         const observer = new IntersectionObserver(
             (entries) => {
@@ -331,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 });
             },
-            { rootMargin: '-30% 0px -65% 0px' } // triggers when section is near top
+            { rootMargin: '-30% 0px -65% 0px' } 
         );
 
         sectionIds.forEach(id => {
@@ -340,19 +219,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // =========================================================
-    // 10. RENDER — Overview Section
-    // =========================================================
-
-    /**
-     * renderOverview(component)
-     * Renders:
-     *   - "What is [Component]?" with main description
-     *   - "Main Function" highlight card
-     *   - "Did You Know?" fact card
-     *
-     * @param {object} component - The selected component.
-     */
     function renderOverview(component) {
         const el = document.getElementById('overviewSection');
 
@@ -384,18 +250,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    // =========================================================
-    // 11. RENDER — How It Works Section + Flow Diagram
-    // =========================================================
-
-    /**
-     * renderFlowDiagram(steps)
-     * Builds a vertical flow diagram from an array of step strings.
-     * Uses pure HTML/CSS — no diagram library.
-     *
-     * @param {string[]} steps - Array of step labels.
-     * @returns {string} - HTML string for the flow diagram.
-     */
     function renderFlowDiagram(steps) {
         return steps.map((step, index) => `
             <div class="flow-step">
@@ -411,12 +265,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `).join('');
     }
 
-    /**
-     * renderHowItWorks(component)
-     * Renders the explanation text and a simple step-by-step flow diagram.
-     *
-     * @param {object} component - The selected component.
-     */
     function renderHowItWorks(component) {
         const el = document.getElementById('howItWorksSection');
 
@@ -437,17 +285,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    // =========================================================
-    // 12. RENDER — Specifications Section
-    // =========================================================
-
-    /**
-     * renderSpecifications(component)
-     * Renders a grid of specification cards.
-     * Each spec comes from the component.specifications array.
-     *
-     * @param {object} component - The selected component.
-     */
     function renderSpecifications(component) {
         const el = document.getElementById('specsSection');
 
@@ -476,28 +313,14 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    // =========================================================
-    // 13. RENDER — Connections Section
-    // =========================================================
-
-    /**
-     * renderRelationshipVisual(device, component)
-     * Builds a simple CSS/HTML diagram showing the selected component
-     * in the centre with connected components arranged around it.
-     *
-     * @param {object} device    - The parent device.
-     * @param {object} component - The selected component.
-     * @returns {string} - HTML string for the visual.
-     */
     function renderRelationshipVisual(device, component) {
         if (!component.connectedTo || component.connectedTo.length === 0) {
             return '';
         }
 
-        // Look up each connected component object by ID within the same device
         const connectedComponents = component.connectedTo
             .map(id => device.components.find(c => c.id === id))
-            .filter(Boolean); // remove any null (ID not found)
+            .filter(Boolean); 
 
         const nodeItems = connectedComponents.map(c => `
             <a href="component.html?device=${device.id}&component=${c.id}"
@@ -531,15 +354,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    /**
-     * renderConnections(device, component)
-     * Renders the "Works With" section:
-     *   - Relationship visual diagram
-     *   - Clickable connection chips
-     *
-     * @param {object} device    - The parent device.
-     * @param {object} component - The selected component.
-     */
     function renderConnections(device, component) {
         const el = document.getElementById('connectionsSection');
 
@@ -548,13 +362,12 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Build clickable chips for each connected component
         const chips = component.connectedTo.map(connId => {
-            // Look up the connected component object within the same device
+
             const connComponent = device.components.find(c => c.id === connId);
 
             if (connComponent) {
-                // Clickable link — opens that component's page
+
                 return `
                     <a href="component.html?device=${device.id}&component=${connId}"
                        class="connection-chip connection-chip-link">
@@ -566,7 +379,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </a>
                 `;
             } else {
-                // Component ID not found in this device — show as plain text
+
                 return `<span class="connection-chip">${connId}</span>`;
             }
         }).join('');
@@ -590,17 +403,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    // =========================================================
-    // 14. RENDER — Common Problems Section
-    // =========================================================
-
-    /**
-     * renderProblems(device, component)
-     * Renders common problem cards and the troubleshoot placeholder button.
-     *
-     * @param {object} device    - The parent device.
-     * @param {object} component - The selected component.
-     */
     function renderProblems(device, component) {
         const el = document.getElementById('problemsSection');
 
@@ -644,7 +446,6 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `;
 
-        // Placeholder handler — stores selection and shows coming-soon message
         document.getElementById('troubleshootBtn').addEventListener('click', () => {
             localStorage.setItem('techlens_selected_device',    device.id);
             localStorage.setItem('techlens_selected_component', component.id);
@@ -655,23 +456,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // =========================================================
-    // 15. RENDER — Related Components
-    // =========================================================
-
-    /**
-     * renderRelatedComponents(device, component)
-     * Shows up to 3 other components from the same device.
-     * Excludes the currently viewed component.
-     * Selection is dynamic — takes the first 3 non-current components.
-     *
-     * @param {object} device    - The parent device.
-     * @param {object} component - The currently viewed component (to exclude).
-     */
     function renderRelatedComponents(device, component) {
         const el = document.getElementById('relatedSection');
 
-        // Filter out the current component, then take the first 3
         const related = device.components
             .filter(c => c.id !== component.id)
             .slice(0, 3);
@@ -716,18 +503,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    // =========================================================
-    // 16. RENDER COMPONENT PAGE — orchestrates all sections
-    // =========================================================
-
-    /**
-     * renderComponentPage(device, component)
-     * Main function — calls all section renderers in order.
-     * Updates the browser tab title.
-     *
-     * @param {object} device    - The selected device object.
-     * @param {object} component - The selected component object.
-     */
     function renderComponentPage(device, component) {
         document.title = `${component.name} — ${device.name} — TechLens`;
 
@@ -741,27 +516,20 @@ document.addEventListener('DOMContentLoaded', () => {
         renderRelatedComponents(device, component);
     }
 
-    // =========================================================
-    // 17. INITIALISE
-    // =========================================================
-
     const { deviceId, componentId } = getComponentFromURL();
 
-    // Step 1: find the device
     const device = findSelectedDevice(deviceId);
     if (!device) {
         renderNotFound(`No device with the ID "${deviceId || 'unknown'}" was found in TechLens.`);
-        return; // stop — nothing else to render
+        return; 
     }
 
-    // Step 2: find the component within that device
     const component = findSelectedComponent(device, componentId);
     if (!component) {
         renderNotFound(`No component with the ID "${componentId || 'unknown'}" was found for the ${device.name}.`);
         return;
     }
 
-    // Step 3: render the full page
     renderComponentPage(device, component);
 
-}); // end DOMContentLoaded
+}); 

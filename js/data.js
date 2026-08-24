@@ -1,22 +1,7 @@
-/**
- * TechLens - Device Dataset (data.js)
- *
- * Stage 4 upgrade: Each component now contains full educational data:
- *   - description, function, howItWorks, flowSteps
- *   - specifications, connectedTo, commonProblems, fact
- *
- * connectedTo uses component IDs within the SAME device so
- * component.js can look them up and make them clickable links.
- *
- * Keep this file as the single source of truth for all TechLens data.
- * In a future stage this structure can be migrated to a REST API.
- */
+
 
 const DEVICES = [
 
-    // =========================================================
-    // 1. LAPTOP
-    // =========================================================
     {
         id: "laptop",
         name: "Laptop",
@@ -254,9 +239,6 @@ const DEVICES = [
         ]
     },
 
-    // =========================================================
-    // 2. SMARTPHONE
-    // =========================================================
     {
         id: "smartphone",
         name: "Smartphone",
@@ -494,9 +476,6 @@ const DEVICES = [
         ]
     },
 
-    // =========================================================
-    // 3. GAMING PC
-    // =========================================================
     {
         id: "gaming-pc",
         name: "Gaming PC",
@@ -734,9 +713,6 @@ const DEVICES = [
         ]
     },
 
-    // =========================================================
-    // 4. CAMERA
-    // =========================================================
     {
         id: "camera",
         name: "Camera",
@@ -974,9 +950,6 @@ const DEVICES = [
         ]
     },
 
-    // =========================================================
-    // 5. SMARTWATCH
-    // =========================================================
     {
         id: "smartwatch",
         name: "Smartwatch",
@@ -1214,9 +1187,6 @@ const DEVICES = [
         ]
     },
 
-    // =========================================================
-    // 6. DRONE
-    // =========================================================
     {
         id: "drone",
         name: "Drone",
@@ -1454,4 +1424,4 @@ const DEVICES = [
         ]
     }
 
-]; // end DEVICES array
+]; 
