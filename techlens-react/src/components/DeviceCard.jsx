@@ -2,11 +2,14 @@
 
 function DeviceCard({ device, onSelectDevice }) {
 
+function DeviceCard({ device, onSelectDevice }) {
+  // Built the image path using device id
   const imgSrc = new URL(`../assets/device-${device.id}.jpg`, import.meta.url).href;
 
   return (
     <div className="device-card">
       {}
+      
       <div className="device-image">
         <img
           src={imgSrc}
@@ -32,6 +35,17 @@ function DeviceCard({ device, onSelectDevice }) {
         </p>
 
         {}
+       
+        <p className="device-category">{device.category}</p>
+
+        <h3 className="device-name">{device.name}</h3>
+
+     
+        <p className="device-desc">{device.shortDescription}</p>
+
+        
+
+        {/* Opens the seclected device */}
         <button className="explore-btn" onClick={() => onSelectDevice(device)}>
           Explore Device
           <svg

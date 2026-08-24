@@ -8,6 +8,7 @@ function Footer() {
       <div className="container">
         <div className="footer-content">
           {}
+          
           <div className="footer-brand">
             <h3>
               <span className="brand-text">Tech</span>
@@ -17,6 +18,7 @@ function Footer() {
           </div>
 
           {}
+          {/* Links */}
           <div className="footer-links-group">
             <h4>Legal</h4>
             <ul className="footer-links">
@@ -29,7 +31,7 @@ function Footer() {
             </ul>
           </div>
         </div>
-
+{/* adds the current year */}
         <div className="footer-bottom">
           <p>© {currentYear} TechLens Project. All rights reserved.</p>
         </div>

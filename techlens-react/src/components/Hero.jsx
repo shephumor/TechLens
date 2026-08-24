@@ -16,6 +16,7 @@ function Hero({ searchTerm, onSearch, onSearchSubmit }) {
         </p>
 
         {}
+
         <SearchBar
           searchTerm={searchTerm}
           onSearch={onSearch}

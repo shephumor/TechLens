@@ -1,14 +1,18 @@
 
+// Displays info about a device component
+// Details are passed in as props so the card can be reused
 
 function ComponentCard({ name, shortDescription, iconKey }) {
   return (
     <div className="component-card">
       {}
+      {/* component icon */}
       <div className="component-icon">
         <ComponentIcon iconKey={iconKey} />
       </div>
 
       {}
+      {/* component name and description */}
       <div className="component-info">
         <h4 className="component-name">{name}</h4>
         <p className="component-desc">{shortDescription}</p>
@@ -17,6 +21,8 @@ function ComponentCard({ name, shortDescription, iconKey }) {
   );
 }
 
+
+// checks the iconKey and returns the appropriate svg
 function ComponentIcon({ iconKey }) {
   if (iconKey === "chip") {
     return (

@@ -17,22 +17,39 @@ function App() {
 
   const [searchTerm, setSearchTerm] = useState("");
 
+  // controls the theme: dark or light
+  const [darkMode, setDarkMode] = useState(true);
+
+  // currently shown page
+  const [currentPage, setCurrentPage] = useState("home");
+
+  // selected device
+  const [selectedDevice, setSelectedDevice] = useState(null);
+
+  // current search term
+  const [searchTerm, setSearchTerm] = useState("");
+
+  
   function handleToggleTheme() {
     setDarkMode(!darkMode);
   }
 
+  // updated live text
   function handleSearch(term) {
     setSearchTerm(term);
   }
 
+  
   function handleSearchSubmit(term) {
     const trimmed = term.trim();
     if (!trimmed) return;
 
+    // exact match
     let match = devices.find(
       (device) => device.name.toLowerCase() === trimmed.toLowerCase()
     );
 
+  //  partial match
     if (!match) {
       const partialMatches = devices.filter((device) =>
         device.name.toLowerCase().includes(trimmed.toLowerCase())
@@ -44,17 +61,20 @@ function App() {
 
     if (match) {
 
+      
       setSelectedDevice(match);
       setCurrentPage("device");
       setSearchTerm("");
     } else {
 
+     
       setSearchTerm(trimmed);
       setCurrentPage("explore");
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  
   function handleNavigate(page) {
     setCurrentPage(page);
     setSelectedDevice(null);
@@ -62,12 +82,14 @@ function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+ 
   function handleSelectDevice(device) {
     setSelectedDevice(device);
     setCurrentPage("device");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  
   function handleGoBack() {
     setSelectedDevice(null);
     setCurrentPage("explore");
@@ -84,6 +106,7 @@ function App() {
       />
 
       {}
+    
       {currentPage === "home" && (
         <>
           <Hero
@@ -123,6 +146,7 @@ function App() {
   );
 }
 
+
 import ComponentCard from "./components/ComponentCard";
 
 function DeviceDetail({ device, onGoBack }) {
@@ -131,6 +155,7 @@ function DeviceDetail({ device, onGoBack }) {
       <div className="device-detail-hero">
         <div className="container">
           {}
+          
           <button className="back-btn" onClick={onGoBack}>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -150,6 +175,7 @@ function DeviceDetail({ device, onGoBack }) {
           </button>
 
           {}
+          
           <div className="device-detail-header">
             <div className="device-detail-icon">
               <DeviceIcon iconKey={device.iconKey} size={52} />
