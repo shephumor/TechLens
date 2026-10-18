@@ -6,17 +6,9 @@ import About from "./components/About";
 import Footer from "./components/Footer";
 import "./App.css";
 import devices from "./data";
+import Troubleshoot from "./components/Troubleshoot";
 
 function App() {
-
-  const [darkMode, setDarkMode] = useState(true);
-
-  const [currentPage, setCurrentPage] = useState("home");
-
-  const [selectedDevice, setSelectedDevice] = useState(null);
-
-  const [searchTerm, setSearchTerm] = useState("");
-
   // controls the theme: dark or light
   const [darkMode, setDarkMode] = useState(true);
 
@@ -140,6 +132,13 @@ function App() {
         <>
           <About onNavigate={handleNavigate} />
           <Footer />
+        </>
+      )}
+
+      {currentPage === "troubleshoot" && (
+        <>
+          <Troubleshoot devices={devices}/>
+          <Footer/>
         </>
       )}
     </div>
