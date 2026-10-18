@@ -1,7 +1,4 @@
 
-
-function DeviceCard({ device, onSelectDevice }) {
-
 function DeviceCard({ device, onSelectDevice }) {
   // Built the image path using device id
   const imgSrc = new URL(`../assets/device-${device.id}.jpg`, import.meta.url).href;
