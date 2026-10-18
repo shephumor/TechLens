@@ -786,3 +786,224 @@ input:focus-visible {
   outline: 2px solid var(--accent-color);
   outline-offset: 3px;
 }
+
+
+
+
+/* ===== Troubleshooting Page ===== */
+
+.troubleshoot-page {
+  min-height: 100vh;
+  padding-top: 5rem;
+  background: var(--bg-primary);
+}
+
+.troubleshoot-hero {
+  padding: 5rem 0 3.5rem;
+  text-align: center;
+  background:
+    radial-gradient(
+      circle at top center,
+      var(--bg-secondary) 0%,
+      var(--bg-primary) 75%
+    );
+  border-bottom: 1px solid var(--border-color);
+}
+
+.troubleshoot-eyebrow {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--accent-color);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.troubleshoot-hero h1 {
+  max-width: 800px;
+  margin: 0 auto 1rem;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: -1px;
+}
+
+.troubleshoot-hero h1 span {
+  color: var(--accent-color);
+}
+
+.troubleshoot-hero > .container > p {
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+}
+
+.troubleshoot-content {
+  padding-top: 3rem;
+  padding-bottom: 5rem;
+}
+
+.troubleshoot-form {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.troubleshoot-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.troubleshoot-field label {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.troubleshoot-field select {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font: inherit;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.troubleshoot-field select:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.troubleshoot-field select option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.troubleshoot-submit {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.troubleshoot-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.troubleshoot-results {
+  max-width: 800px;
+  margin: 2.5rem auto 0;
+  padding: 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.troubleshoot-result-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.troubleshoot-result-heading h2 {
+  margin-bottom: 0.4rem;
+  font-size: 1.6rem;
+}
+
+.troubleshoot-result-heading p:last-child {
+  color: var(--text-secondary);
+}
+
+.troubleshoot-result-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  color: var(--accent-color);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.troubleshoot-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.75rem 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.troubleshoot-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.troubleshoot-step-number {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.troubleshoot-steps li p {
+  padding-top: 0.3rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.troubleshoot-note {
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.troubleshoot-reset {
+  margin-top: 1.5rem;
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+.troubleshoot-reset:hover {
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .troubleshoot-hero {
+    padding: 4rem 0 2.5rem;
+  }
+
+  .troubleshoot-form,
+  .troubleshoot-results {
+    padding: 1.25rem;
+  }
+
+  .troubleshoot-content {
+    padding-top: 2rem;
+  }
+}
