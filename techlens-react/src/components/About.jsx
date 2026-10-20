@@ -1,6 +1,5 @@
 
 
-function About({ onNavigate }) {
 
 
 function About({ onNavigate }) {

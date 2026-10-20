@@ -1,6 +1,5 @@
 
-function SearchBar({ searchTerm, onSearch, onSearchSubmit }) {
-  const suggestions = ["Laptop", "Smartphone", "Gaming PC", "Camera", "Smartwatch", "Drone"];
+
 
 
 function SearchBar({ searchTerm, onSearch, onSearchSubmit }) {
