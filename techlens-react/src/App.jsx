@@ -18,6 +18,8 @@ function App() {
   // selected device
   const [selectedDevice, setSelectedDevice] = useState(null);
 
+  const [recentlyViewed, setRecentlyViewed] = useState([]);
+
   // current search term
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -52,12 +54,10 @@ function App() {
     }
 
     if (match) {
-
-      
-      setSelectedDevice(match);
-      setCurrentPage("device");
-      setSearchTerm("");
-    } else {
+  handleSelectDevice(match);
+  setSearchTerm("");
+}
+    else {
 
      
       setSearchTerm(trimmed);
@@ -74,14 +74,16 @@ function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
- 
   function handleSelectDevice(device) {
-    setSelectedDevice(device);
-    setCurrentPage("device");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+  setSelectedDevice(device);
+  setRecentlyViewed((prev) => [
+    device,
+    ...prev.filter((item) => item.name !== device.name),
+  ].slice(0, 5));
+  setCurrentPage("device");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
-  
   function handleGoBack() {
     setSelectedDevice(null);
     setCurrentPage("explore");
@@ -113,10 +115,11 @@ function App() {
       {currentPage === "explore" && (
         <>
           <DeviceList
-            searchTerm={searchTerm}
-            onSelectDevice={handleSelectDevice}
-            onSearch={handleSearch}
-          />
+  searchTerm={searchTerm}
+  onSelectDevice={handleSelectDevice}
+  onSearch={handleSearch}
+  recentlyViewed={recentlyViewed}
+/>
           <Footer />
         </>
       )}
