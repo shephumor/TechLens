@@ -42,7 +42,16 @@ function Navbar({ darkMode, onToggleTheme, currentPage, onNavigate }) {
               </a>
             </li>
             <li>
-              <a href="#">Categories</a>
+              <a
+                href="#"
+                className={currentPage === "categories" ? "active" : ""}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate("categories");
+                }}
+              >
+                Categories
+              </a>
             </li>
             <li>
               <a href="#" className={currentPage === "troubleshoot" ? "active" : ""}

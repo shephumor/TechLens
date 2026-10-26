@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import CategoriesSection from "./components/CategoriesSection";
 import DeviceList from "./components/DeviceList";
 import About from "./components/About";
 import Footer from "./components/Footer";
@@ -120,6 +121,13 @@ function App() {
   onSearch={handleSearch}
   recentlyViewed={recentlyViewed}
 />
+          <Footer />
+        </>
+      )}
+
+      {currentPage === "categories" && (
+        <>
+          <CategoriesSection />
           <Footer />
         </>
       )}
