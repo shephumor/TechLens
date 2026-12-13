@@ -1,306 +1,141 @@
-import { useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { Link, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import CategoriesSection from "./components/CategoriesSection";
-import DeviceList from "./components/DeviceList";
-import About from "./components/About";
 import Footer from "./components/Footer";
-import "./App.css";
+import { useApp } from "./context/AppContext";
 import devices from "./data";
-import Troubleshoot from "./components/Troubleshoot";
+import "./App.css";
+
+// Code splitting: each page is downloaded only when it is first visited
+const DeviceList = lazy(() => import("./components/DeviceList"));
+const CategoriesSection = lazy(() => import("./components/CategoriesSection"));
+const DeviceDetail = lazy(() => import("./components/DeviceDetail"));
+const ComponentDetail = lazy(() => import("./components/ComponentDetail"));
+const About = lazy(() => import("./components/About"));
+const Troubleshoot = lazy(() => import("./components/Troubleshoot"));
+const SuggestDevice = lazy(() => import("./components/SuggestDevice"));
+
+const PAGE_PATHS = {
+  home: "/",
+  explore: "/explore",
+  categories: "/categories",
+  troubleshoot: "/troubleshoot",
+  suggest: "/suggest",
+  about: "/about",
+};
+
+function getCurrentPage(pathname) {
+  if (pathname === "/") return "home";
+  if (pathname.startsWith("/device")) return "explore";
+  return pathname.slice(1);
+}
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [pathname]);
+  return null;
+}
+
+function TroubleshootPage() {
+  const { state } = useLocation();
+  return <Troubleshoot devices={devices} initialDeviceId={state?.deviceId} />;
+}
+
+function NotFoundPage() {
+  return (
+    <div className="container text-center" style={{ padding: "9rem 1.5rem 6rem" }}>
+      <h1>Page not found</h1>
+      <p style={{ margin: "1rem 0 2rem" }}>The page you are looking for doesn't exist.</p>
+      <Link to="/" className="btn btn-primary">Back to home</Link>
+    </div>
+  );
+}
 
 function App() {
-  // controls the theme: dark or light
-  const [darkMode, setDarkMode] = useState(true);
-
-  // currently shown page
-  const [currentPage, setCurrentPage] = useState("home");
-
-  // selected device
-  const [selectedDevice, setSelectedDevice] = useState(null);
-
-  const [recentlyViewed, setRecentlyViewed] = useState([]);
-
-  // current search term
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const { darkMode, toggleTheme, recentlyViewed, addRecentlyViewed } = useApp();
   const [searchTerm, setSearchTerm] = useState("");
 
-  
-  function handleToggleTheme() {
-    setDarkMode(!darkMode);
-  }
-
-  // updated live text
-  function handleSearch(term) {
-    setSearchTerm(term);
-  }
-
-  
   function handleSearchSubmit(term) {
     const trimmed = term.trim();
     if (!trimmed) return;
+    const lower = trimmed.toLowerCase();
 
-    // exact match
-    let match = devices.find(
-      (device) => device.name.toLowerCase() === trimmed.toLowerCase()
-    );
-
-  //  partial match
+    let match = devices.find((d) => d.name.toLowerCase() === lower);
     if (!match) {
-      const partialMatches = devices.filter((device) =>
-        device.name.toLowerCase().includes(trimmed.toLowerCase())
-      );
-      if (partialMatches.length === 1) {
-        match = partialMatches[0];
-      }
+      const partial = devices.filter((d) => d.name.toLowerCase().includes(lower));
+      if (partial.length === 1) match = partial[0];
     }
 
     if (match) {
-  handleSelectDevice(match);
-  setSearchTerm("");
-}
-    else {
-
-     
+      setSearchTerm("");
+      navigate(`/device/${match.id}`);
+    } else {
       setSearchTerm(trimmed);
-      setCurrentPage("explore");
+      navigate("/explore");
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  
   function handleNavigate(page) {
-    setCurrentPage(page);
-    setSelectedDevice(null);
     if (page !== "explore") setSearchTerm("");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    navigate(PAGE_PATHS[page] ?? "/");
   }
 
-  function handleSelectDevice(device) {
-  setSelectedDevice(device);
-  setRecentlyViewed((prev) => [
-    device,
-    ...prev.filter((item) => item.name !== device.name),
-  ].slice(0, 5));
-  setCurrentPage("device");
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-  function handleGoBack() {
-    setSelectedDevice(null);
-    setCurrentPage("explore");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+  // stable reference so memoized DeviceCards don't re-render needlessly
+  const handleSelectDevice = useCallback(
+    (device) => navigate(`/device/${device.id}`),
+    [navigate]
+  );
 
   return (
     <div data-theme={darkMode ? "dark" : "light"}>
+      <ScrollToTop />
       <Navbar
         darkMode={darkMode}
-        onToggleTheme={handleToggleTheme}
-        currentPage={currentPage}
+        onToggleTheme={toggleTheme}
+        currentPage={getCurrentPage(pathname)}
         onNavigate={handleNavigate}
       />
 
-      {}
-    
-      {currentPage === "home" && (
-        <>
-          <Hero
-            searchTerm={searchTerm}
-            onSearch={handleSearch}
-            onSearchSubmit={handleSearchSubmit}
-          />
-          <Footer />
-        </>
-      )}
-
-      {currentPage === "explore" && (
-        <>
-          <DeviceList
-  searchTerm={searchTerm}
-  onSelectDevice={handleSelectDevice}
-  onSearch={handleSearch}
-  recentlyViewed={recentlyViewed}
-/>
-          <Footer />
-        </>
-      )}
-
-      {currentPage === "categories" && (
-        <>
-          <CategoriesSection />
-          <Footer />
-        </>
-      )}
-
-      {currentPage === "device" && selectedDevice !== null && (
-        <>
-          <DeviceDetail device={selectedDevice} onGoBack={handleGoBack} />
-          <Footer />
-        </>
-      )}
-
-      {currentPage === "about" && (
-        <>
-          <About onNavigate={handleNavigate} />
-          <Footer />
-        </>
-      )}
-
-      {currentPage === "troubleshoot" && (
-        <>
-          <Troubleshoot devices={devices}/>
-          <Footer/>
-        </>
-      )}
-    </div>
-  );
-}
-
-
-import ComponentCard from "./components/ComponentCard";
-
-function DeviceDetail({ device, onGoBack }) {
-  return (
-    <div className="device-detail">
-      <div className="device-detail-hero">
-        <div className="container">
-          {}
-          
-          <button className="back-btn" onClick={onGoBack}>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <line x1="19" y1="12" x2="5" y2="12" />
-              <polyline points="12 19 5 12 12 5" />
-            </svg>
-            Back to Devices
-          </button>
-
-          {}
-          
-          <div className="device-detail-header">
-            <div className="device-detail-icon">
-              <DeviceIcon iconKey={device.iconKey} size={52} />
-            </div>
-            <div className="device-detail-info">
-              <p className="device-category">{device.category}</p>
-              <h1>{device.name}</h1>
-              <p>{device.description}</p>
-
-              {}
-              <div className="device-facts">
-                {Object.entries(device.facts).map(([label, value]) => (
-                  <div className="device-fact-item" key={label}>
-                    <span>{label}:</span>
-                    <span>{value}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {}
-      <div className="components-section">
-        <div className="container">
-          <h2>Inside the {device.name}</h2>
-          <p className="components-subtitle">
-            This device has {device.components.length} key components.
-          </p>
-
-          <div className="components-grid">
-            {device.components.map((component) => (
-              <ComponentCard
-                key={component.id}
-                name={component.name}
-                shortDescription={component.shortDescription}
-                iconKey={component.iconKey}
+      <Suspense fallback={<div className="page-loading">Loading...</div>}>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Hero
+                searchTerm={searchTerm}
+                onSearch={setSearchTerm}
+                onSearchSubmit={handleSearchSubmit}
               />
-            ))}
-          </div>
-        </div>
-      </div>
+            }
+          />
+          <Route
+            path="/explore"
+            element={
+              <DeviceList
+                searchTerm={searchTerm}
+                onSelectDevice={handleSelectDevice}
+                onSearch={setSearchTerm}
+                recentlyViewed={recentlyViewed}
+              />
+            }
+          />
+          <Route path="/categories" element={<CategoriesSection />} />
+          <Route path="/device/:deviceId" element={<DeviceDetail onView={addRecentlyViewed} />} />
+          <Route path="/device/:deviceId/:componentId" element={<ComponentDetail />} />
+          <Route path="/suggest" element={<SuggestDevice />} />
+          <Route path="/about" element={<About onNavigate={handleNavigate} />} />
+          <Route path="/troubleshoot" element={<TroubleshootPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
+
+      <Footer />
     </div>
-  );
-}
-
-export function DeviceIcon({ iconKey, size = 48 }) {
-  const s = size;
-
-  if (iconKey === "laptop") {
-    return (
-      <svg xmlns="http://www.w3.org/2000/svg" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-        <line x1="2" y1="20" x2="22" y2="20" />
-      </svg>
-    );
-  }
-  if (iconKey === "smartphone") {
-    return (
-      <svg xmlns="http://www.w3.org/2000/svg" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
-        <line x1="12" y1="18" x2="12.01" y2="18" />
-      </svg>
-    );
-  }
-  if (iconKey === "gaming-pc") {
-    return (
-      <svg xmlns="http://www.w3.org/2000/svg" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
-        <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
-        <line x1="6" y1="6" x2="6.01" y2="6" />
-        <line x1="6" y1="18" x2="6.01" y2="18" />
-      </svg>
-    );
-  }
-  if (iconKey === "camera") {
-    return (
-      <svg xmlns="http://www.w3.org/2000/svg" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-        <circle cx="12" cy="13" r="4" />
-      </svg>
-    );
-  }
-  if (iconKey === "smartwatch") {
-    return (
-      <svg xmlns="http://www.w3.org/2000/svg" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="6" y="2" width="12" height="20" rx="4" ry="4" />
-        <line x1="12" y1="6" x2="12.01" y2="6" />
-        <line x1="12" y1="18" x2="12.01" y2="18" />
-      </svg>
-    );
-  }
-  if (iconKey === "drone") {
-    return (
-      <svg xmlns="http://www.w3.org/2000/svg" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2v20" />
-        <path d="M2 12h20" />
-        <path d="M12 2a4 4 0 0 1 4 4" />
-        <path d="M12 2a4 4 0 0 0-4 4" />
-        <path d="M12 22a4 4 0 0 1-4-4" />
-        <path d="M12 22a4 4 0 0 0 4-4" />
-        <path d="M2 12a4 4 0 0 1 4-4" />
-        <path d="M2 12a4 4 0 0 0 4 4" />
-        <path d="M22 12a4 4 0 0 1-4 4" />
-        <path d="M22 12a4 4 0 0 0-4-4" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="9" y="9" width="6" height="6" />
-      <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" />
-    </svg>
   );
 }
 
