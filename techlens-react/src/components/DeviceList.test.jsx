@@ -1,63 +1,56 @@
-import { memo } from "react";
-import { DeviceIcon } from "./icons";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import DeviceList from "./DeviceList";
+import devices from "../data";
 
-// All device photos in /assets, keyed by path. Devices without a photo
-// (device-<id>.jpg) fall back to a styled icon placeholder.
-const deviceImages = import.meta.glob("../assets/device-*.jpg", {
-  eager: true,
-  import: "default",
-});
-function DeviceCard({ device, onSelectDevice }) {
-  const imgSrc = deviceImages[`../assets/device-${device.id}.jpg`];
-
-  return (
-    <div className="device-card">
-      
-      <div className={`device-image${imgSrc ? "" : " device-image-fallback"}`}>
-        {imgSrc ? (
-          <img
-            src={imgSrc}
-            alt={device.name}
-            className="device-img"
-            loading="lazy"
-          />
-        ) : (
-          <DeviceIcon iconKey={device.iconKey} size={84} />
-        )}
-      </div>
-
-      <div className="device-info">
-        <p className="device-category">{device.category}</p>
-
-        <h3 className="device-name">{device.name}</h3>
-
-        <p className="device-desc">{device.shortDescription}</p>
-
-        <p className="device-meta">
-          {device.components.length} components inside
-        </p>
-
-        {/* opens the selected device */}
-        <button className="explore-btn" onClick={() => onSelectDevice(device)}>
-          Explore Device
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <line x1="5" y1="12" x2="19" y2="12" />
-            <polyline points="12 5 19 12 12 19" />
-          </svg>
-        </button>
-      </div>
-    </div>
+const renderList = (searchTerm = "", onSearch = () => {}) =>
+  render(
+    <DeviceList
+      searchTerm={searchTerm}
+      onSelectDevice={() => {}}
+      onSearch={onSearch}
+      recentlyViewed={[]}
+    />
   );
-}
 
-export default memo(DeviceCard);
+const cardTitles = () =>
+  screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+
+describe("<DeviceList />", () => {
+  it("shows every device when there is no search term", () => {
+    renderList();
+    expect(screen.getAllByRole("button", { name: /explore device/i })).toHaveLength(devices.length);
+  });
+
+  it("filters devices by the search term", () => {
+    renderList("drone");
+    expect(screen.getByRole("heading", { name: "Drone", level: 3 })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Laptop", level: 3 })).not.toBeInTheDocument();
+  });
+
+  it("filters devices by category chip", async () => {
+    renderList();
+    await userEvent.click(screen.getByRole("button", { name: "Smart Home" }));
+
+    const expected = devices.filter((d) => d.category === "Smart Home").map((d) => d.name);
+    expect(cardTitles().sort()).toEqual(expected.sort());
+    expect(screen.queryByRole("heading", { name: "Laptop", level: 3 })).not.toBeInTheDocument();
+  });
+
+  it("sorts devices from Z to A", async () => {
+    renderList();
+    await userEvent.selectOptions(screen.getByLabelText(/sort by/i), "name-desc");
+
+    const expected = [...devices].sort((a, b) => b.name.localeCompare(a.name)).map((d) => d.name);
+    expect(cardTitles()).toEqual(expected);
+  });
+
+  it("shows a message and a Clear filters button when nothing matches", async () => {
+    const onSearch = vi.fn();
+    renderList("toaster", onSearch);
+    expect(screen.getByText(/no devices found/i, { selector: "h3" })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: /clear filters/i }));
+    expect(onSearch).toHaveBeenCalledWith("");
+  });
+});
