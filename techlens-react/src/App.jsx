@@ -15,6 +15,7 @@ const ComponentDetail = lazy(() => import("./components/ComponentDetail"));
 const About = lazy(() => import("./components/About"));
 const Troubleshoot = lazy(() => import("./components/Troubleshoot"));
 const SuggestDevice = lazy(() => import("./components/SuggestDevice"));
+const CartPage = lazy(() => import("./components/CartPage"));
 
 const PAGE_PATHS = {
   home: "/",
@@ -22,6 +23,7 @@ const PAGE_PATHS = {
   categories: "/categories",
   troubleshoot: "/troubleshoot",
   suggest: "/suggest",
+  cart: "/cart",
   about: "/about",
 };
 
@@ -128,6 +130,7 @@ function App() {
           <Route path="/device/:deviceId" element={<DeviceDetail onView={addRecentlyViewed} />} />
           <Route path="/device/:deviceId/:componentId" element={<ComponentDetail />} />
           <Route path="/suggest" element={<SuggestDevice />} />
+          <Route path="/cart" element={<CartPage />} />
           <Route path="/about" element={<About onNavigate={handleNavigate} />} />
           <Route path="/troubleshoot" element={<TroubleshootPage />} />
           <Route path="*" element={<NotFoundPage />} />
