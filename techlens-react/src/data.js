@@ -1,3 +1,5 @@
+import extraDevices from "./newDevices";
+
 const devices = [
 
     {
@@ -1424,4 +1426,5 @@ const devices = [
 
 ];
 
-export default devices;
+// original devices first, then the extra ones
+export default [...devices, ...extraDevices];
