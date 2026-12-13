@@ -2,6 +2,7 @@
 import devices from "../data";
 import DeviceCard from "./DeviceCard";
 import SearchBar from "./SearchBar";
+import { useMemo } from "react";
 
 function DeviceList({
   searchTerm,
@@ -9,14 +10,14 @@ function DeviceList({
   onSearch,
   recentlyViewed,
 }) {
-  const filteredDevices = devices.filter((device) => {
+  const filteredDevices = useMemo(() => {
     const term = searchTerm.toLowerCase();
-
-    return (
-      device.name.toLowerCase().includes(term) ||
-      device.category.toLowerCase().includes(term)
+    return devices.filter(
+      (device) =>
+        device.name.toLowerCase().includes(term) ||
+        device.category.toLowerCase().includes(term)
     );
-  });
+  }, [searchTerm]);
 
   return (
     <div style={{ paddingTop: "5rem" }}>

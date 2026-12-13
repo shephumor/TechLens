@@ -7,7 +7,6 @@ function Footer() {
     <footer className="footer">
       <div className="container">
         <div className="footer-content">
-          {}
           
           <div className="footer-brand">
             <h3>
@@ -17,7 +16,6 @@ function Footer() {
             <p>Built as an interactive technology exploration platform.</p>
           </div>
 
-          {}
           {/* Links */}
           <div className="footer-links-group">
             <h4>Legal</h4>

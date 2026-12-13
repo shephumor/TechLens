@@ -15,7 +15,6 @@ function Hero({ searchTerm, onSearch, onSearchSubmit }) {
           how they work from the inside out.
         </p>
 
-        {}
 
         <SearchBar
           searchTerm={searchTerm}

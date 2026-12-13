@@ -168,8 +168,12 @@ const generalGuides = {
   ],
 };
 
-function Troubleshoot({ devices = [] }) {
-  const [deviceId, setDeviceId] = useState(devices[0]?.id ?? "");
+function Troubleshoot({ devices = [], initialDeviceId }) {
+  const [deviceId, setDeviceId] = useState(
+    devices.some((d) => d.id === initialDeviceId)
+      ? initialDeviceId
+      : devices[0]?.id ?? ""
+  );
   const [problem, setProblem] = useState("");
   const [showGuide, setShowGuide] = useState(false);
 

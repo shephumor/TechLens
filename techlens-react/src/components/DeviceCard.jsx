@@ -1,11 +1,10 @@
-
+import { memo } from "react";
 function DeviceCard({ device, onSelectDevice }) {
   // Built the image path using device id
   const imgSrc = new URL(`../assets/device-${device.id}.jpg`, import.meta.url).href;
 
   return (
     <div className="device-card">
-      {}
       
       <div className="device-image">
         <img
@@ -17,32 +16,17 @@ function DeviceCard({ device, onSelectDevice }) {
       </div>
 
       <div className="device-info">
-        {}
         <p className="device-category">{device.category}</p>
 
-        {}
         <h3 className="device-name">{device.name}</h3>
 
-        {}
         <p className="device-desc">{device.shortDescription}</p>
 
-        {}
         <p className="device-meta">
           {device.components.length} components inside
         </p>
 
-        {}
-       
-        <p className="device-category">{device.category}</p>
-
-        <h3 className="device-name">{device.name}</h3>
-
-     
-        <p className="device-desc">{device.shortDescription}</p>
-
-        
-
-        {/* Opens the seclected device */}
+        {/* opens the selected device */}
         <button className="explore-btn" onClick={() => onSelectDevice(device)}>
           Explore Device
           <svg
@@ -65,4 +49,4 @@ function DeviceCard({ device, onSelectDevice }) {
   );
 }
 
-export default DeviceCard;
+export default memo(DeviceCard);

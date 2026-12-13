@@ -4,7 +4,6 @@ function Navbar({ darkMode, onToggleTheme, currentPage, onNavigate }) {
   return (
     <nav className="navbar">
       <div className="nav-container">
-        {}
         {/* Back to home page */}
         <button
           className="nav-brand"
@@ -14,7 +13,6 @@ function Navbar({ darkMode, onToggleTheme, currentPage, onNavigate }) {
           <span className="brand-accent">Lens</span>
         </button>
 
-        {}
         <div className="nav-menu">
           <ul className="nav-links">
             <li>
@@ -61,6 +59,18 @@ function Navbar({ darkMode, onToggleTheme, currentPage, onNavigate }) {
   }}>Troubleshoot</a>
             </li>
             <li>
+  <a
+    href="#"
+    className={currentPage === "suggest" ? "active" : ""}
+    onClick={(e) => {
+      e.preventDefault();
+      onNavigate("suggest");
+    }}
+  >
+    Suggest
+  </a>
+</li>
+            <li>
               <a
                 href="#"
                 className={currentPage === "about" ? "active" : ""}
@@ -74,7 +84,6 @@ function Navbar({ darkMode, onToggleTheme, currentPage, onNavigate }) {
             </li>
           </ul>
 
-          {}
           {/* switches between dark and light mode*/}
           <button
             className="theme-toggle"

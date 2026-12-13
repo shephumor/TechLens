@@ -77,7 +77,6 @@ function About({ onNavigate }) {
 
   return (
     <div style={{ paddingTop: "5rem" }}>
-      {}
       
       <section
         className="hero"
@@ -94,18 +93,15 @@ function About({ onNavigate }) {
         </div>
       </section>
 
-      {}
       {/* How TechLens Works */}
       <section className="how-it-works section bg-alt">
         <div className="container">
           <h2 className="section-title text-center">How TechLens Works</h2>
 
-          {}
           {/* .map() used for steps reusability */}
           <div className="steps-container">
             {steps.map((step, index) => (
               <>
-                {}
                 <div className="step-item" key={step.id}>
                   <div className="step-icon">
                     <span className="step-number">{step.id}</span>
@@ -115,7 +111,6 @@ function About({ onNavigate }) {
                   <p className="step-desc">{step.description}</p>
                 </div>
 
-                {}
                 {/* Adds a line between the steps */}
                 {index < steps.length - 1 && (
                   <div className="step-connector" key={`connector-${step.id}`} />
@@ -126,7 +121,6 @@ function About({ onNavigate }) {
         </div>
       </section>
 
-      {}
       {/* Navigation to explore */}
       <section className="cta-section section">
         <div className="container text-center">
@@ -137,7 +131,6 @@ function About({ onNavigate }) {
               wants to demystify modern electronics. Understand the hardware that
               runs our digital world — one component at a time.
             </p>
-            {}
            
             <button
               className="btn btn-primary"
