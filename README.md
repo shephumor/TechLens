@@ -19,3 +19,23 @@ React.js — Component-based UI development
 Vite — Development server and build tool
 Git & GitHub — Version control and project management
 
+Project Structure
+- (root) — original multi-page HTML/CSS/JS version (index.html, explore.html, device.html, component.html, about.html)
+- techlens-react/ — React + Vite version of the app (actively developed)
+
+Running the React version
+  cd techlens-react
+  npm install
+  npm run dev       (development server)
+  npm run build     (production build)
+  npm run lint      (Oxlint)
+
+React App Routes (React Router)
+  /                              Home with device search
+  /explore                       Browse and search all devices
+  /categories                    Explore by technology
+  /device/:deviceId              Device page with its internal components
+  /device/:deviceId/:componentId Component detail page (overview, how it works, specs, connections, common problems)
+  /troubleshoot                  Troubleshooting guides
+  /about                         About TechLens
+
