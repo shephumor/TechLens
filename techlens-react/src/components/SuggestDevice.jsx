@@ -4,6 +4,28 @@ import { useToast } from "../context/ToastContext";
 const CATEGORIES = ["Computers", "Mobile & Wearables", "Imaging", "Aerial", "Other"];
 const INITIAL = { name: "", email: "", device: "", category: "", message: "" };
 
+const STORAGE_KEY = "techlens_suggestions";
+
+// Appends one suggestion to the list saved in this browser's localStorage.
+// Returns true if it was saved, false if storage is unavailable or full.
+export function saveSuggestion(values) {
+  let list = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (Array.isArray(saved)) list = saved; // ignore anything that isn't a list
+  } catch {
+    /* unreadable data - start a fresh list */
+  }
+
+  try {
+    list.push({ ...values, submittedAt: new Date().toISOString() });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function validate(values) {
   const errors = {};
   if (!values.name.trim()) errors.name = "Name is required.";
@@ -38,7 +60,7 @@ function SuggestDevice() {
     setTouched((prev) => ({ ...prev, [name]: true }));
   }
 
-  function handleSubmit(e) {
+    function handleSubmit(e) {
     e.preventDefault();
     setAttempted(true);
     const firstInvalid = Object.keys(errors)[0];
@@ -46,7 +68,14 @@ function SuggestDevice() {
       inputRefs.current[firstInvalid]?.focus(); // useRef: jump to first error
       return;
     }
-    showToast("Thanks! Your suggestion was submitted.");
+
+    if (!saveSuggestion(values)) {
+      // keep what the user typed so nothing is lost
+      showToast("Could not save your suggestion in this browser.", "error");
+      return;
+    }
+
+    showToast("Thanks! Your suggestion was saved.");
     setValues(INITIAL);
     setTouched({});
     setAttempted(false);

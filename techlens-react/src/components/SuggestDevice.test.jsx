@@ -1,7 +1,12 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import SuggestDevice, { validate } from "./SuggestDevice";
+import SuggestDevice, { saveSuggestion, validate } from "./SuggestDevice";
 import { ToastProvider } from "../context/ToastContext";
+
+const STORAGE_KEY = "techlens_suggestions";
+const readSaved = () => JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+beforeEach(() => localStorage.clear());
 
 const validValues = {
   name: "Asha",
@@ -28,6 +33,25 @@ describe("validate()", () => {
   });
 });
 
+describe("saveSuggestion()", () => {
+  it("saves a suggestion with a timestamp and appends to existing ones", () => {
+    expect(saveSuggestion(validValues)).toBe(true);
+    expect(saveSuggestion({ ...validValues, name: "Ravi" })).toBe(true);
+
+    const saved = readSaved();
+    expect(saved).toHaveLength(2);
+    expect(saved[0]).toMatchObject({ name: "Asha", email: "asha@example.com" });
+    expect(saved[1].name).toBe("Ravi");
+    expect(saved[0].submittedAt).toBeTruthy();
+  });
+
+  it("recovers when the stored data is corrupted", () => {
+    localStorage.setItem(STORAGE_KEY, "{not valid json");
+    expect(saveSuggestion(validValues)).toBe(true);
+    expect(readSaved()).toHaveLength(1);
+  });
+});
+
 describe("<SuggestDevice />", () => {
   const setup = () =>
     render(
@@ -41,9 +65,10 @@ describe("<SuggestDevice />", () => {
     await userEvent.click(screen.getByRole("button", { name: /submit/i }));
     expect(screen.getByText("Name is required.")).toBeInTheDocument();
     expect(screen.getByText("Email is required.")).toBeInTheDocument();
+    expect(localStorage.getItem(STORAGE_KEY)).toBeNull(); // nothing saved when invalid
   });
 
-  it("submits a valid form and shows a toast", async () => {
+  it("submits a valid form, saves it and shows a toast", async () => {
     setup();
     await userEvent.type(screen.getByLabelText(/your name/i), validValues.name);
     await userEvent.type(screen.getByLabelText(/email/i), validValues.email);
@@ -52,7 +77,9 @@ describe("<SuggestDevice />", () => {
     await userEvent.type(screen.getByLabelText(/message/i), validValues.message);
     await userEvent.click(screen.getByRole("button", { name: /submit/i }));
 
-    expect(screen.getByRole("status")).toHaveTextContent(/submitted/i);
+    expect(screen.getByRole("status")).toHaveTextContent(/saved/i);
     expect(screen.getByLabelText(/your name/i)).toHaveValue("");
+    expect(readSaved()).toHaveLength(1);
+    expect(readSaved()[0]).toMatchObject({ name: "Asha", category: "Other" });
   });
 });
